@@ -1,8 +1,8 @@
 // Formulario de columnas de Dynamic: carga las columnas, guarda el avance en este navegador y envía las
 // respuestas al flujo DYN_ColumnasGuardar con el token de Microsoft Entra ID de la persona.
 // Vista de prueba sin inicio de sesión: agregar ?demo=1 a la dirección (no envía nada).
-import config from "../config/config.js";
-import { crearAutenticacion } from "./auth.js";
+import config from "../config/config.js?v=1.1.0";
+import { crearAutenticacion } from "./auth.js?v=1.1.0";
 
 const $ = id => document.getElementById(id);
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -221,7 +221,7 @@ async function enviar() {
 }
 
 async function iniciar() {
-  datos = await (await fetch("datos/columnas.json", { cache: "no-store" })).json();
+  datos = await (await fetch("datos/columnas.json?v=" + config.version, { cache: "no-store" })).json();
   if (DEMO) {
     sesion = { nombre: "", oid: "demo" };
     $("aviso-demo").hidden = false;

@@ -11,7 +11,8 @@ let estado = {};          // clave -> { decision, comentario, revisada }
 let hojaActiva = "SIN";
 let enviando = false;
 
-const claveAlmacen = () => `dyn-columnas-${config.version}-${sesion?.oid || "demo"}`;
+const slug = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
+const claveAlmacen = () => `dyn-columnas-v1-${sesion?.oid || "demo"}`;
 function guardarLocal() {
   try { localStorage.setItem(claveAlmacen(), JSON.stringify({ estado, comentario: $("comentarioGeneral").value })); } catch { /* sin almacenamiento */ }
 }
@@ -41,86 +42,131 @@ function iniciarEstado() {
   if (previo?.comentario) $("comentarioGeneral").value = previo.comentario;
 }
 
-function pintarLeyenda() {
-  const dl = $("leyenda");
-  dl.replaceChildren(...datos.opciones.flatMap(o => [el("dt", { class: "op-" + slug(o.valor) }, o.valor), el("dd", {}, o.ayuda)]));
+function decidir(c, valor) {
+  const st = estado[c.clave];
+  st.decision = valor; st.revisada = true;
+  guardarLocal();
+  const fila = $("fila-" + c.clave);
+  if (fila) {
+    const nueva = filaColumna(c);
+    fila.replaceWith(nueva);
+    nueva.querySelector("input:checked")?.focus({ preventScroll: true });
+  }
+  actualizarResumen();
 }
-const slug = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
 
-function pintarPestanas() {
-  const tabs = datos.hojas.map(h => {
+/* ---------- mapa del BDX: una celda por columna, del color de su decisión ---------- */
+function pintarMapa() {
+  $("mapaHojas").replaceChildren(...datos.hojas.map(h => {
     const cols = h.grupos.flatMap(g => g.columnas);
-    return el("button", { type: "button", role: "tab", "aria-selected": String(h.id === hojaActiva), class: "pestana",
-      onclick: () => { hojaActiva = h.id; pintarTodo(); } }, `${h.nombre} `, el("span", { class: "chip" }, `${revisadas(cols)}/${cols.length}`));
-  });
-  for (const p of datos.pendientes) tabs.push(el("button", { type: "button", role: "tab", "aria-selected": String(hojaActiva === "PEND"), class: "pestana pendiente",
-    onclick: () => { hojaActiva = "PEND"; pintarTodo(); } }, p.nombre, el("span", { class: "chip gris" }, "pronto")));
+    return el("div", { class: "mapa-hoja" },
+      el("p", { class: "mapa-nombre" }, `${h.nombre} `, el("span", {}, `${revisadas(cols)} de ${cols.length}`)),
+      el("div", { class: "celdas" }, cols.map(c => {
+        const st = estado[c.clave];
+        return el("button", { type: "button", class: `celda d-${slug(st.decision)} ${st.revisada ? "hecha" : ""}`,
+          title: `${c.letra} · ${c.titulo}: ${st.decision}${st.revisada ? "" : " (sugerida, por revisar)"}`,
+          "aria-label": `Columna ${c.letra}, ${c.titulo}, ${st.decision}${st.revisada ? ", revisada" : ", por revisar"}`,
+          onclick: () => irA(h.id, c.clave) }, c.letra);
+      })));
+  }));
+  const conteo = Object.fromEntries(datos.opciones.map(o => [o.valor, 0]));
+  for (const c of todas()) if (estado[c.clave].revisada) conteo[estado[c.clave].decision]++;
+  $("leyenda").replaceChildren(...datos.opciones.map(o =>
+    el("li", { title: o.ayuda }, el("i", { class: `punto d-${slug(o.valor)}` }), `${o.valor} `, el("b", {}, conteo[o.valor]))));
+}
+
+function irA(hojaId, clave) {
+  hojaActiva = hojaId;
+  $("buscar").value = ""; $("soloPendientes").checked = false;
+  pintarCuerpo();
+  const fila = $("fila-" + clave);
+  if (!fila) return;
+  fila.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  fila.classList.add("resaltada");
+  setTimeout(() => fila.classList.remove("resaltada"), 1600);
+  fila.querySelector("input:checked")?.focus({ preventScroll: true });
+}
+
+/* ---------- índice lateral y pestañas ---------- */
+function pintarPestanas() {
+  const tabs = datos.hojas.map(h => el("button", { type: "button", role: "tab", class: "pestana", "aria-selected": String(h.id === hojaActiva),
+    onclick: () => { hojaActiva = h.id; pintarCuerpo(); } }, h.nombre));
+  for (const p of datos.pendientes) tabs.push(el("button", { type: "button", role: "tab", class: "pestana", "aria-selected": String(hojaActiva === "PEND"),
+    onclick: () => { hojaActiva = "PEND"; pintarCuerpo(); } }, p.nombre));
   $("pestanas").replaceChildren(...tabs);
 }
 
+function pintarIndice() {
+  const hoja = datos.hojas.find(h => h.id === hojaActiva);
+  $("indiceGrupos").replaceChildren(...(hoja ? hoja.grupos.map((g, i) => {
+    const r = revisadas(g.columnas), t = g.columnas.length;
+    return el("li", { class: r === t ? "completo" : "" },
+      el("a", { href: "#grupo-" + i, onclick: e => { e.preventDefault(); $("grupo-" + i)?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+        el("span", {}, g.nombre), el("small", {}, r === t ? "listo" : `${r}/${t}`)));
+  }) : []));
+}
+
+/* ---------- filas ---------- */
 function filaColumna(c) {
   const st = estado[c.clave];
   const nombre = "d-" + c.clave;
-  const opciones = el("div", { class: "opciones", role: "radiogroup", "aria-label": `Decisión para ${c.titulo}` },
+  const coincide = st.decision === c.sugerencia;
+  const control = el("div", { class: "segmentado", role: "radiogroup", "aria-label": `Decisión para ${c.titulo}` },
     datos.opciones.map(o => {
       const id = `${nombre}-${slug(o.valor)}`;
-      const input = el("input", { type: "radio", name: nombre, id, value: o.valor, checked: st.decision === o.valor,
-        onchange: () => { st.decision = o.valor; st.revisada = true; guardarLocal(); refrescarFila(c); actualizarConteos(); } });
-      return el("label", { for: id, class: "opcion op-" + slug(o.valor), title: o.ayuda }, input, el("span", {}, o.valor));
+      return el("label", { for: id, class: `seg d-${slug(o.valor)}`, title: o.ayuda },
+        el("input", { type: "radio", name: nombre, id, value: o.valor, checked: st.decision === o.valor, onchange: () => decidir(c, o.valor) }),
+        el("span", {}, o.valor));
     }));
-  const coincide = st.decision === c.sugerencia;
-  const sugerencia = el("p", { class: "sugerencia" }, "Sugerencia: ", el("strong", {}, c.sugerencia),
-    c.fuente ? ` · ${c.fuente}` : " · sin evidencia en las sesiones; decide tú");
   const comentario = el("textarea", { rows: 2, maxlength: 1000, placeholder: "Tu comentario sobre esta columna", "aria-label": `Comentario sobre ${c.titulo}`,
     oninput: e => { st.comentario = e.target.value; guardarLocal(); } });
   comentario.value = st.comentario || "";
-  const cajaComentario = el("div", { class: "comentario", hidden: !st.comentario }, comentario);
-  const btnComentario = el("button", { type: "button", class: "btn-texto", onclick: () => { cajaComentario.hidden = !cajaComentario.hidden; if (!cajaComentario.hidden) comentario.focus(); } },
-    st.comentario ? "Ver comentario" : "Agregar comentario");
-  const estadoTxt = st.revisada ? (coincide ? "Revisada · igual a la sugerencia" : "Revisada · cambiaste la sugerencia") : "Por revisar";
-  return el("article", { class: `columna ${st.revisada ? "revisada" : ""} ${st.revisada && !coincide ? "cambiada" : ""}`, id: "fila-" + c.clave },
-    el("div", { class: "columna-cabeza" },
-      el("span", { class: "letra", title: `Columna ${c.letra} del BDX` }, c.letra),
-      el("div", { class: "columna-titulo" }, el("h4", {}, c.titulo), el("p", {}, c.explicacion)),
-      el("span", { class: "estado" }, estadoTxt)),
-    opciones, sugerencia, el("div", { class: "columna-pie" }, btnComentario), cajaComentario);
-}
-
-function refrescarFila(c) {
-  const vieja = $("fila-" + c.clave);
-  if (vieja) vieja.replaceWith(filaColumna(c));
+  const caja = el("div", { class: "comentario", hidden: !st.comentario }, comentario);
+  const acciones = el("div", { class: "fila-acciones" },
+    st.revisada ? null : el("button", { type: "button", class: "btn-confirmar", onclick: () => decidir(c, st.decision) }, "Confirmar sugerencia"),
+    el("button", { type: "button", class: "btn-enlace", onclick: e => { caja.hidden = !caja.hidden; if (!caja.hidden) comentario.focus(); e.target.textContent = caja.hidden ? "Agregar comentario" : "Ocultar comentario"; } },
+      st.comentario ? "Ver comentario" : "Agregar comentario"));
+  const estadoTxt = !st.revisada ? "Por revisar" : coincide ? "Revisada" : "Cambiaste la sugerencia";
+  return el("article", { class: `fila ${st.revisada ? "revisada" : ""} ${st.revisada && !coincide ? "cambiada" : ""}`, id: "fila-" + c.clave },
+    el("div", { class: "letra", "aria-hidden": "true" }, c.letra),
+    el("div", { class: "fila-cuerpo" },
+      el("div", { class: "fila-cabeza" },
+        el("h3", {}, c.titulo),
+        el("span", { class: "estado" }, estadoTxt)),
+      el("p", { class: "explicacion" }, c.explicacion),
+      control,
+      el("p", { class: "fuente" }, `Sugerencia: ${c.sugerencia}. `, c.fuente || "Sin evidencia en las sesiones; decide tú."),
+      acciones, caja));
 }
 
 function pintarGrupos() {
   const cont = $("grupos");
   if (hojaActiva === "PEND") {
-    cont.replaceChildren(el("section", { class: "tarjeta centro" }, el("h3", {}, datos.pendientes[0].nombre), el("p", {}, datos.pendientes[0].descripcion)));
+    cont.replaceChildren(el("section", { class: "vacio" }, el("h2", {}, datos.pendientes[0].nombre), el("p", {}, datos.pendientes[0].descripcion)));
     return;
   }
   const hoja = datos.hojas.find(h => h.id === hojaActiva);
   const texto = $("buscar").value.trim().toLowerCase();
   const soloPend = $("soloPendientes").checked;
-  const bloques = [el("p", { class: "nota hoja-desc" }, hoja.descripcion)];
-  for (const g of hoja.grupos) {
-    const cols = g.columnas.map(c => ({ ...c, hoja: hoja.nombre }))
-      .filter(c => !texto || `${c.letra} ${c.titulo} ${c.explicacion}`.toLowerCase().includes(texto))
+  const bloques = [el("p", { class: "hoja-desc" }, hoja.descripcion)];
+  hoja.grupos.forEach((g, i) => {
+    const cols = g.columnas.filter(c => !texto || `${c.letra} ${c.titulo} ${c.explicacion}`.toLowerCase().includes(texto))
       .filter(c => !soloPend || !estado[c.clave].revisada);
-    if (!cols.length) continue;
+    if (!cols.length) return;
     const pendientes = g.columnas.filter(c => !estado[c.clave].revisada);
-    const btnAceptar = el("button", { type: "button", class: "btn-secundario", disabled: !pendientes.length,
-      onclick: () => { for (const c of pendientes) { estado[c.clave].decision = c.sugerencia; estado[c.clave].revisada = true; } guardarLocal(); pintarTodo(); } },
-      pendientes.length ? `Aceptar sugerencias (${pendientes.length})` : "Grupo revisado");
-    bloques.push(el("section", { class: "tarjeta grupo" },
-      el("div", { class: "grupo-cabeza" },
-        el("div", {}, el("h3", {}, g.nombre), el("p", { class: "nota" }, `${revisadas(g.columnas)} de ${g.columnas.length} revisadas`)),
-        btnAceptar),
-      cols.map(filaColumna)));
-  }
-  if (bloques.length === 1) bloques.push(el("section", { class: "tarjeta centro" }, el("p", {}, "No hay columnas con ese filtro.")));
+    const aceptar = pendientes.length
+      ? el("button", { type: "button", class: "btn-grupo", onclick: () => { for (const c of pendientes) estado[c.clave].revisada = true; guardarLocal(); pintarCuerpo(); } },
+        `Aceptar las ${pendientes.length} sugerencias`)
+      : el("span", { class: "grupo-listo" }, "Grupo revisado");
+    bloques.push(el("section", { class: "grupo", id: "grupo-" + i },
+      el("header", { class: "grupo-cabeza" }, el("h2", {}, g.nombre), aceptar),
+      cols.map(c => filaColumna({ ...c, hoja: hoja.nombre }))));
+  });
+  if (bloques.length === 1) bloques.push(el("section", { class: "vacio" }, el("p", {}, "Ninguna columna coincide. Borra la búsqueda o desmarca «Sólo por revisar».")));
   cont.replaceChildren(...bloques);
 }
 
-function actualizarConteos() {
+function actualizarResumen() {
   const lista = todas();
   const r = revisadas(lista);
   const pct = Math.round(100 * r / lista.length);
@@ -128,11 +174,12 @@ function actualizarConteos() {
   $("cuentaTotal").textContent = lista.length;
   $("barra").setAttribute("aria-valuenow", pct);
   $("barraRelleno").style.width = pct + "%";
-  $("pieTexto").textContent = `${r} de ${lista.length} revisadas (${pct} %)`;
-  pintarPestanas();
+  $("pieTexto").textContent = r === lista.length ? "Todas revisadas" : `${lista.length - r} por revisar`;
+  pintarMapa();
+  pintarIndice();
 }
 
-function pintarTodo() { pintarGrupos(); actualizarConteos(); }
+function pintarCuerpo() { pintarPestanas(); pintarGrupos(); actualizarResumen(); }
 
 function mensaje(texto, tipo = "") { const m = $("mensaje"); m.textContent = texto; m.className = "mensaje " + tipo; }
 
@@ -140,7 +187,7 @@ async function enviar() {
   if (enviando) return;
   const lista = todas();
   const faltan = lista.length - revisadas(lista);
-  if (faltan && !confirm(`Faltan ${faltan} columnas por revisar. Las que no revisaste se envían con la sugerencia marcada como «por revisar». ¿Enviar de todos modos?`)) return;
+  if (faltan && !confirm(`Faltan ${faltan} columnas por revisar. Se envían con la sugerencia, marcadas como «por revisar». ¿Enviar de todos modos?`)) return;
   const cuerpo = {
     formulario: config.formulario,
     versionApp: config.version,
@@ -162,7 +209,7 @@ async function enviar() {
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(cuerpo) });
     clearTimeout(t);
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.ok) mensaje(`¡Listo! Tus respuestas se guardaron (${j.recibido}). Puedes volver a enviar si cambias algo.`, "ok");
+    if (r.ok && j.ok) mensaje("Respuestas enviadas. Si cambias algo, puedes volver a enviar.", "ok");
     else if (r.status === 401) mensaje("Tu sesión venció. Vuelve a iniciar sesión; tus respuestas siguen aquí.", "error");
     else if (r.status === 403) mensaje("Tu cuenta no está autorizada para este formulario.", "error");
     else mensaje(j.mensaje || `No se pudo enviar (error ${r.status}). Tus respuestas siguen aquí; intenta de nuevo.`, "error");
@@ -176,7 +223,7 @@ async function enviar() {
 async function iniciar() {
   datos = await (await fetch("datos/columnas.json", { cache: "no-store" })).json();
   if (DEMO) {
-    sesion = { nombre: "Vista de prueba", oid: "demo" };
+    sesion = { nombre: "", oid: "demo" };
     $("aviso-demo").hidden = false;
   } else {
     auth = crearAutenticacion(config);
@@ -191,15 +238,14 @@ async function iniciar() {
     $("btnSalir").addEventListener("click", () => auth.cerrarSesion());
   }
   const corto = (sesion.nombre || "").split(" ")[0];
-  $("nombreCorto").textContent = corto && !DEMO ? `, ${corto}` : "";
+  $("nombreCorto").textContent = corto ? `, ${corto}` : "";
   iniciarEstado();
-  pintarLeyenda();
   $("buscar").addEventListener("input", pintarGrupos);
   $("soloPendientes").addEventListener("change", pintarGrupos);
   $("comentarioGeneral").addEventListener("input", guardarLocal);
   $("btnEnviar").addEventListener("click", enviar);
   $("cargando").hidden = true; $("formulario").hidden = false; $("pie").hidden = false;
-  pintarTodo();
+  pintarCuerpo();
 }
 
 iniciar().catch(e => {

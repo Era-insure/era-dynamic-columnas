@@ -13,66 +13,60 @@
 <body>
 <header class="banda">
   <img src="img/logo_era_192x48.png" alt="ERA" class="logo">
-  <div class="banda-texto">
-    <h1>Columnas del registro de siniestros de Dynamic</h1>
-    <p>¿Cuáles deben ser obligatorias y cuáles no?</p>
-  </div>
+  <p class="banda-titulo">Columnas del registro de siniestros de Dynamic</p>
   <div id="sesion" class="sesion" hidden>
     <span id="usuario"></span>
-    <button type="button" id="btnSalir" class="btn-texto">Cerrar sesión</button>
+    <button type="button" id="btnSalir" class="btn-enlace claro">Cerrar sesión</button>
   </div>
 </header>
 
-<main id="app">
-  <section id="cargando" class="tarjeta centro"><p>Cargando…</p></section>
+<div id="cargando" class="pantalla"><p>Cargando…</p></div>
 
-  <section id="entrar" class="tarjeta centro" hidden>
-    <h2>Inicia sesión con tu cuenta de ERA</h2>
-    <p>Tus respuestas se guardan a tu nombre en el SharePoint de ERA.</p>
+<div id="entrar" class="pantalla" hidden>
+  <div class="entrar-caja">
+    <h1>¿Qué columnas del BDX deben ser obligatorias?</h1>
+    <p>Entra con tu cuenta de ERA. Tus respuestas se guardan a tu nombre en el SharePoint de ERA.</p>
     <button type="button" id="btnEntrar" class="btn-principal">Iniciar sesión con Microsoft</button>
-  </section>
+  </div>
+</div>
 
-  <section id="formulario" hidden>
-    <div id="aviso-demo" class="aviso" hidden>Vista de prueba: las respuestas no se envían.</div>
+<div id="formulario" hidden>
+  <div id="aviso-demo" class="aviso" hidden>Vista de prueba: las respuestas no se envían.</div>
 
-    <section class="tarjeta intro">
-      <h2>Hola<span id="nombreCorto"></span></h2>
-      <p>Esta lista son las columnas del BDX de siniestros. Para el nuevo sistema necesitamos saber cuáles son <strong>obligatorias</strong> y cuáles no.</p>
-      <ol class="pasos">
-        <li>Cada columna ya trae una <strong>sugerencia</strong> que salió del recorrido del alta de un siniestro del 8 de diciembre.</li>
-        <li>Si estás de acuerdo, usa <strong>«Aceptar sugerencias»</strong> en cada grupo. Si no, elige otra opción.</li>
-        <li>Si quieres explicar algo, toca <strong>«Agregar comentario»</strong>. Al final, <strong>«Enviar respuestas»</strong>.</li>
-      </ol>
-      <p class="nota">Tu avance se guarda en este navegador mientras contestas; puedes cerrar y regresar.</p>
-      <dl id="leyenda" class="leyenda"></dl>
-    </section>
-
-    <section class="controles tarjeta">
-      <div class="progreso" aria-live="polite">
-        <div class="progreso-texto"><strong id="cuentaRevisadas">0</strong> de <span id="cuentaTotal">0</span> columnas revisadas</div>
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>Hola<span id="nombreCorto"></span>. ¿Cuáles columnas son obligatorias?</h1>
+      <p>Cada columna del BDX ya trae una sugerencia que salió del recorrido del alta del 8 de diciembre. Confírmala o cámbiala; si quieres explicar algo, deja un comentario. Al final, envía tus respuestas.</p>
+      <p class="nota">Tu avance se guarda en este navegador: puedes cerrar y regresar.</p>
+    </div>
+    <div class="mapa" aria-label="Mapa de las columnas del BDX">
+      <div class="mapa-cabeza">
+        <p><strong id="cuentaRevisadas">0</strong> de <span id="cuentaTotal">0</span> revisadas</p>
         <div class="barra" role="progressbar" id="barra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barraRelleno"></span></div>
       </div>
-      <div class="filtros">
-        <div class="pestanas" role="tablist" id="pestanas"></div>
-        <div class="filtros-linea">
-          <input type="search" id="buscar" placeholder="Buscar columna" aria-label="Buscar columna">
-          <label class="interruptor"><input type="checkbox" id="soloPendientes"> Sólo por revisar</label>
-        </div>
-      </div>
-    </section>
-
-    <div id="grupos"></div>
-
-    <section class="tarjeta">
-      <h2>Comentario general</h2>
-      <label for="comentarioGeneral" class="nota">¿Falta alguna columna o algo que debamos saber?</label>
-      <textarea id="comentarioGeneral" rows="3" maxlength="4000"></textarea>
-    </section>
+      <div id="mapaHojas"></div>
+      <ul id="leyenda" class="leyenda"></ul>
+    </div>
   </section>
-</main>
+
+  <div class="cuerpo">
+    <nav class="indice" aria-label="Grupos de columnas">
+      <div class="pestanas" role="tablist" id="pestanas"></div>
+      <ol id="indiceGrupos" class="indice-grupos"></ol>
+      <label class="interruptor"><input type="checkbox" id="soloPendientes"> Sólo por revisar</label>
+      <input type="search" id="buscar" placeholder="Buscar columna" aria-label="Buscar columna">
+    </nav>
+    <main id="grupos" class="grupos"></main>
+  </div>
+
+  <section class="cierre">
+    <label for="comentarioGeneral"><strong>Comentario general</strong> <span class="nota">¿Falta alguna columna o algo que debamos saber?</span></label>
+    <textarea id="comentarioGeneral" rows="3" maxlength="4000"></textarea>
+  </section>
+</div>
 
 <footer id="pie" class="pie" hidden>
-  <div class="pie-progreso"><span id="pieTexto"></span></div>
+  <div class="pie-avance"><span id="pieTexto"></span></div>
   <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
   <button type="button" id="btnEnviar" class="btn-principal">Enviar respuestas</button>
 </footer>

@@ -1,8 +1,8 @@
 // Formulario de columnas de Dynamic: carga las columnas, guarda el avance en este navegador y envía las
 // respuestas al flujo DYN_ColumnasGuardar con el token de Microsoft Entra ID de la persona.
 // Vista de prueba sin inicio de sesión: agregar ?demo=1 a la dirección (no envía nada).
-import config from "../config/config.js?v=1.1.0";
-import { crearAutenticacion } from "./auth.js?v=1.1.0";
+import config from "../config/config.js?v=1.2.0";
+import { crearAutenticacion } from "./auth.js?v=1.2.0";
 
 const $ = id => document.getElementById(id);
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -229,6 +229,7 @@ async function iniciar() {
     auth = crearAutenticacion(config);
     sesion = await auth.iniciar();
     if (!sesion) {
+      document.body.classList.add("en-acceso");
       $("cargando").hidden = true; $("entrar").hidden = false;
       $("btnEntrar").addEventListener("click", () => auth.iniciarSesion());
       return;

@@ -2,7 +2,7 @@
 // aplicación (cliente) de una aplicación de una sola página no lleva secreto, y el flujo sólo acepta tokens de
 // Microsoft Entra ID de las personas permitidas en el flujo.
 export default {
-  version: "1.1.0",
+  version: "1.2.0",
   formulario: "Columnas obligatorias del registro de siniestros de Dynamic",
   entra: {
     inquilino: "08e983ed-9de9-4ef9-a751-f7dc53faf9be",

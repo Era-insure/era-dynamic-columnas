@@ -1,5 +1,5 @@
 {
- "version": "1.0",
+ "version": "1.2",
  "fecha": "2026-12-09",
  "opciones": [
   {
@@ -1099,12 +1099,128 @@
      ]
     }
    ]
+  },
+  {
+   "id": "MES",
+   "nombre": "Mesa de control",
+   "descripcion": "Columnas de la lista de requerimientos de la mesa de control (un renglón por correo recibido), más tres columnas nuevas propuestas.",
+   "grupos": [
+    {
+     "nombre": "Columnas actuales de la lista de requerimientos",
+     "columnas": [
+      {
+       "clave": "MES-A",
+       "letra": "A",
+       "titulo": "SINIESTRO",
+       "explicacion": "Número DYN al que se liga el correo (en la hoja MENA se llama «Referencia Dynamic»)",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:24: entra tenga o no número de siniestro; Lista de requerimientos 2026, lleno en todos los renglones"
+      },
+      {
+       "clave": "MES-B",
+       "letra": "B",
+       "titulo": "Asegurado",
+       "explicacion": "Asegurado del siniestro",
+       "sugerencia": "Obligatoria",
+       "fuente": "Lista de requerimientos 2026, lleno en 1,379 de 1,380 renglones"
+      },
+      {
+       "clave": "MES-C",
+       "letra": "C",
+       "titulo": "Requerimiento",
+       "explicacion": "Qué pide el correo",
+       "sugerencia": "Obligatoria",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:57; hoy mezcla el tipo con la referencia del bróker, por ejemplo «Aviso de siniestro (…)»"
+      },
+      {
+       "clave": "MES-D",
+       "letra": "D",
+       "titulo": "Fecha de recepción",
+       "explicacion": "Cuándo llegó el correo",
+       "sugerencia": "Obligatoria",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:59; Lista de requerimientos 2026, llena en todos los renglones"
+      },
+      {
+       "clave": "MES-E",
+       "letra": "E",
+       "titulo": "Fecha de respuesta",
+       "explicacion": "Cuándo se atendió",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 03:00; se llena al contestar (1,328 de 1,380)"
+      },
+      {
+       "clave": "MES-F",
+       "letra": "F",
+       "titulo": "Responsable",
+       "explicacion": "Persona del equipo que atiende",
+       "sugerencia": "Obligatoria",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 01:59 y 27:31: la asignación de la mesa de control"
+      },
+      {
+       "clave": "MES-G",
+       "letra": "G",
+       "titulo": "Días",
+       "explicacion": "Días entre la recepción y la respuesta",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Lista de requerimientos 2026, hoy es una fórmula"
+      },
+      {
+       "clave": "MES-H",
+       "letra": "H",
+       "titulo": "Relevantes",
+       "explicacion": "Marca de siniestro relevante",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 07:49; Lista de requerimientos 2026, se usa en 24 renglones"
+      },
+      {
+       "clave": "MES-I",
+       "letra": "I",
+       "titulo": "Comentarios",
+       "explicacion": "Notas del seguimiento",
+       "sugerencia": "Opcional",
+       "fuente": "Lista de requerimientos 2026, llenos en 908 de 1,380"
+      },
+      {
+       "clave": "MES-J",
+       "letra": "J",
+       "titulo": "Estatus",
+       "explicacion": "Abierto o cerrado",
+       "sugerencia": "Obligatoria",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:45: todo lo que entra tiene una salida; Lista de requerimientos 2026, lleno en 840 de 1,380 y no existe en la hoja MENA"
+      }
+     ]
+    },
+    {
+     "nombre": "Columnas nuevas propuestas",
+     "columnas": [
+      {
+       "clave": "MES-N1",
+       "letra": "N1",
+       "titulo": "Tipo de requerimiento",
+       "explicacion": "Aviso, seguimiento, cobro, factura de honorarios o información, elegido de una lista",
+       "sugerencia": "Obligatoria",
+       "fuente": "Propuesta: separar el tipo del texto de «Requerimiento» para poder medir"
+      },
+      {
+       "clave": "MES-N2",
+       "letra": "N2",
+       "titulo": "Referencia del bróker o de la cedente",
+       "explicacion": "Número que trae el correo cuando no viene el DYN",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 04:45 a 05:21: hoy se busca a mano en el bordereaux"
+      },
+      {
+       "clave": "MES-N3",
+       "letra": "N3",
+       "titulo": "Quién tiene la tarea",
+       "explicacion": "ERA, bróker, cedente, ajustador o capacidad",
+       "sugerencia": "Obligatoria",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 43:21 a 44:16: medir por estatus y de qué lado está la tarea"
+      }
+     ]
+    }
+   ]
   }
  ],
- "pendientes": [
-  {
-   "nombre": "Mesa de control",
-   "descripcion": "Las columnas de la lista de la mesa de control se agregan aquí cuando llegue la base de la mesa de control."
-  }
- ]
+ "pendientes": []
 }

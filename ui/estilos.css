@@ -25,9 +25,6 @@ button { font: inherit; cursor: pointer; }
 .btn-enlace.claro { color: var(--blanco); }
 
 .pantalla { min-height: 70vh; display: grid; place-items: center; padding: 24px; color: var(--gris); }
-.entrar-caja { max-width: 520px; text-align: left; }
-.entrar-caja h1 { font-size: 30px; line-height: 1.15; color: var(--marino); margin-bottom: 12px; letter-spacing: -.01em; }
-.entrar-caja p { color: var(--gris); margin: 0 0 22px; }
 .aviso { max-width: 1180px; margin: 16px auto 0; padding: 10px 16px; border-left: 4px solid var(--cal); background: #FFF6E8; color: #6B3E00; font-size: 14px; }
 
 /* portada con el mapa */
@@ -162,3 +159,63 @@ textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padd
   .pie .btn-principal { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* pantalla de inicio de sesión: panel con la fila de encabezados del BDX y caja para entrar */
+.en-acceso .banda { display: none; }
+.en-acceso { padding-bottom: 0; }
+.acceso { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); }
+.acceso-panel { background: var(--marino); color: var(--blanco); padding: 56px 64px; display: flex; flex-direction: column; justify-content: center; gap: 20px; overflow: hidden; }
+.acceso-logo { height: 34px; align-self: flex-start; margin-bottom: 24px; }
+.acceso-panel h1 { font-size: 46px; line-height: 1.06; font-weight: 650; letter-spacing: -.02em; max-width: 13ch; }
+.acceso-panel p { max-width: 46ch; color: #CFCBF5; margin: 0; font-size: 16px; }
+.cinta { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; margin-top: 28px; max-width: 620px; }
+.cinta-celda { height: 30px; display: grid; place-items: center; border-radius: 3px; font-size: 12px; font-weight: 600; color: #9B95D6; border: 1px solid #3A3285; animation: llenar .5s ease forwards; }
+.cinta-celda:nth-child(1) { animation-delay: 0.295s; }
+.cinta-celda:nth-child(2) { animation-delay: 0.340s; }
+.cinta-celda:nth-child(3) { animation-delay: 0.385s; }
+.cinta-celda:nth-child(4) { animation-delay: 0.430s; }
+.cinta-celda:nth-child(5) { animation-delay: 0.475s; }
+.cinta-celda:nth-child(6) { animation-delay: 0.520s; }
+.cinta-celda:nth-child(7) { animation-delay: 0.565s; }
+.cinta-celda:nth-child(8) { animation-delay: 0.610s; }
+.cinta-celda:nth-child(9) { animation-delay: 0.655s; }
+.cinta-celda:nth-child(10) { animation-delay: 0.700s; }
+.cinta-celda:nth-child(11) { animation-delay: 0.745s; }
+.cinta-celda:nth-child(12) { animation-delay: 0.790s; }
+.cinta-celda:nth-child(13) { animation-delay: 0.835s; }
+.cinta-celda:nth-child(14) { animation-delay: 0.880s; }
+.cinta-celda:nth-child(15) { animation-delay: 0.925s; }
+.cinta-celda:nth-child(16) { animation-delay: 0.970s; }
+.cinta-celda:nth-child(17) { animation-delay: 1.015s; }
+.cinta-celda:nth-child(18) { animation-delay: 1.060s; }
+.cinta-celda:nth-child(19) { animation-delay: 1.105s; }
+.cinta-celda:nth-child(20) { animation-delay: 1.150s; }
+.cinta-celda:nth-child(21) { animation-delay: 1.195s; }
+.cinta-celda:nth-child(22) { animation-delay: 1.240s; }
+.cinta-celda:nth-child(23) { animation-delay: 1.285s; }
+.cinta-celda:nth-child(24) { animation-delay: 1.330s; }
+.cinta-celda:nth-child(25) { animation-delay: 1.375s; }
+.cinta-celda:nth-child(26) { animation-delay: 1.420s; }
+.cinta-celda:nth-child(27) { animation-delay: 1.465s; }
+.cinta-celda:nth-child(28) { animation-delay: 1.510s; }
+.cinta-celda:nth-child(29) { animation-delay: 1.555s; }
+.cinta-celda:nth-child(30) { animation-delay: 1.600s; }
+.cinta-celda:nth-child(31) { animation-delay: 1.645s; }
+.cinta-celda:nth-child(32) { animation-delay: 1.690s; }
+.cinta-celda:nth-child(33) { animation-delay: 1.735s; }
+.cinta-celda:nth-child(34) { animation-delay: 1.780s; }
+.cinta-celda.t-o { --c: var(--obl); } .cinta-celda.t-s { --c: var(--sit); } .cinta-celda.t-p { --c: var(--opc); } .cinta-celda.t-c { --c: var(--cal); }
+@keyframes llenar { to { background: var(--c); border-color: var(--c); color: var(--blanco); } }
+.acceso-caja { background: var(--blanco); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.acceso-caja h2 { font-size: 26px; color: var(--marino); font-weight: 650; }
+.acceso-caja p { margin: 0; color: var(--gris); max-width: 40ch; }
+.btn-ancho { margin: 10px 0 4px; align-self: stretch; max-width: 360px; }
+@media (max-width: 860px) {
+  .acceso { grid-template-columns: 1fr; }
+  .acceso-panel { padding: 36px 20px 28px; }
+  .acceso-panel h1 { font-size: 32px; }
+  .acceso-logo { margin-bottom: 8px; }
+  .cinta { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); margin-top: 12px; }
+  .acceso-caja { padding: 32px 20px 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .cinta-celda { animation: none; background: var(--c); border-color: var(--c); color: var(--blanco); } }

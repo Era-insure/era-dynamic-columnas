@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://login.microsoftonline.com https://*.environment.api.powerplatform.com; frame-src https://login.microsoftonline.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Columnas de siniestros · Dynamic</title>
+<link rel="stylesheet" href="ui/estilos.css">
+<script defer src="vendor/msal-browser.min.js" integrity="sha384-jZgMryu+4u6YigBEcQY0MnBDCLVoqAGLm8S8PXoaGI2HJWA5XcxSalRmz/KFODUW" crossorigin="anonymous"></script>
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header class="banda">
+  <img src="img/logo_era_192x48.png" alt="ERA" class="logo">
+  <div class="banda-texto">
+    <h1>Columnas del registro de siniestros de Dynamic</h1>
+    <p>¿Cuáles deben ser obligatorias y cuáles no?</p>
+  </div>
+  <div id="sesion" class="sesion" hidden>
+    <span id="usuario"></span>
+    <button type="button" id="btnSalir" class="btn-texto">Cerrar sesión</button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="cargando" class="tarjeta centro"><p>Cargando…</p></section>
+
+  <section id="entrar" class="tarjeta centro" hidden>
+    <h2>Inicia sesión con tu cuenta de ERA</h2>
+    <p>Tus respuestas se guardan a tu nombre en el SharePoint de ERA.</p>
+    <button type="button" id="btnEntrar" class="btn-principal">Iniciar sesión con Microsoft</button>
+  </section>
+
+  <section id="formulario" hidden>
+    <div id="aviso-demo" class="aviso" hidden>Vista de prueba: las respuestas no se envían.</div>
+
+    <section class="tarjeta intro">
+      <h2>Hola<span id="nombreCorto"></span></h2>
+      <p>Esta lista son las columnas del BDX de siniestros. Para el nuevo sistema necesitamos saber cuáles son <strong>obligatorias</strong> y cuáles no.</p>
+      <ol class="pasos">
+        <li>Cada columna ya trae una <strong>sugerencia</strong> que salió del recorrido del alta de un siniestro del 8 de diciembre.</li>
+        <li>Si estás de acuerdo, usa <strong>«Aceptar sugerencias»</strong> en cada grupo. Si no, elige otra opción.</li>
+        <li>Si quieres explicar algo, toca <strong>«Agregar comentario»</strong>. Al final, <strong>«Enviar respuestas»</strong>.</li>
+      </ol>
+      <p class="nota">Tu avance se guarda en este navegador mientras contestas; puedes cerrar y regresar.</p>
+      <dl id="leyenda" class="leyenda"></dl>
+    </section>
+
+    <section class="controles tarjeta">
+      <div class="progreso" aria-live="polite">
+        <div class="progreso-texto"><strong id="cuentaRevisadas">0</strong> de <span id="cuentaTotal">0</span> columnas revisadas</div>
+        <div class="barra" role="progressbar" id="barra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barraRelleno"></span></div>
+      </div>
+      <div class="filtros">
+        <div class="pestanas" role="tablist" id="pestanas"></div>
+        <div class="filtros-linea">
+          <input type="search" id="buscar" placeholder="Buscar columna" aria-label="Buscar columna">
+          <label class="interruptor"><input type="checkbox" id="soloPendientes"> Sólo por revisar</label>
+        </div>
+      </div>
+    </section>
+
+    <div id="grupos"></div>
+
+    <section class="tarjeta">
+      <h2>Comentario general</h2>
+      <label for="comentarioGeneral" class="nota">¿Falta alguna columna o algo que debamos saber?</label>
+      <textarea id="comentarioGeneral" rows="3" maxlength="4000"></textarea>
+    </section>
+  </section>
+</main>
+
+<footer id="pie" class="pie" hidden>
+  <div class="pie-progreso"><span id="pieTexto"></span></div>
+  <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+  <button type="button" id="btnEnviar" class="btn-principal">Enviar respuestas</button>
+</footer>
+</body>
+</html>

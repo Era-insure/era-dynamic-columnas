@@ -1,0 +1,1110 @@
+{
+ "version": "1.0",
+ "fecha": "2026-12-09",
+ "opciones": [
+  {
+   "valor": "Obligatoria",
+   "ayuda": "No se puede guardar el siniestro sin este dato"
+  },
+  {
+   "valor": "Si se tiene",
+   "ayuda": "Se llena cuando se tiene; no detiene el registro"
+  },
+  {
+   "valor": "Opcional",
+   "ayuda": "Se usa a veces"
+  },
+  {
+   "valor": "La calcula el sistema",
+   "ayuda": "Nadie la captura: sale de otros datos"
+  },
+  {
+   "valor": "Ya no se usa",
+   "ayuda": "Se puede quitar"
+  }
+ ],
+ "hojas": [
+  {
+   "id": "SIN",
+   "nombre": "Siniestros",
+   "descripcion": "Columnas de la hoja Siniestros del BDX (una fila por siniestro y capacidad).",
+   "grupos": [
+    {
+     "nombre": "Identificación del siniestro",
+     "columnas": [
+      {
+       "clave": "SIN-A",
+       "letra": "A",
+       "titulo": "REFERENCIA SINIESTRO",
+       "explicacion": "Número DYN del siniestro",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 18:18: hoy se asigna a mano y a veces se repite"
+      },
+      {
+       "clave": "SIN-B",
+       "letra": "B",
+       "titulo": "REFERENCIA ALPEX",
+       "explicacion": "Identificador del siniestro en Alpex",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-C",
+       "letra": "C",
+       "titulo": "NO. REFERENCIA BROKER",
+       "explicacion": "Número con el que el bróker identifica el siniestro",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 04:52: sirve para ligar correos sin número DYN"
+      },
+      {
+       "clave": "SIN-D",
+       "letra": "D",
+       "titulo": "NO. REFERENCIA CEDENTE",
+       "explicacion": "Número del siniestro en la cedente",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 05:00: se busca con él en el bordereaux"
+      }
+     ]
+    },
+    {
+     "nombre": "Cuenta y partes",
+     "columnas": [
+      {
+       "clave": "SIN-E",
+       "letra": "E",
+       "titulo": "ASEGURADO",
+       "explicacion": "Nombre del asegurado",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 00:10"
+      },
+      {
+       "clave": "SIN-F",
+       "letra": "F",
+       "titulo": "Tipo de Negocio",
+       "explicacion": "Gobierno o privado",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 04:23: no siempre viene; no debe bloquear"
+      },
+      {
+       "clave": "SIN-G",
+       "letra": "G",
+       "titulo": "Actividad",
+       "explicacion": "Giro del asegurado",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 04:33"
+      },
+      {
+       "clave": "SIN-H",
+       "letra": "H",
+       "titulo": "OFICINA",
+       "explicacion": "Oficina de suscripción de Dynamic",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 04:40: siempre se llena"
+      },
+      {
+       "clave": "SIN-I",
+       "letra": "I",
+       "titulo": "CEDENTE",
+       "explicacion": "Aseguradora que cede el riesgo",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-J",
+       "letra": "J",
+       "titulo": "BROKER",
+       "explicacion": "Bróker que manda la información",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 05:14"
+      },
+      {
+       "clave": "SIN-K",
+       "letra": "K",
+       "titulo": "RETRO",
+       "explicacion": "Retrocesionario detrás de la capacidad",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-L",
+       "letra": "L",
+       "titulo": "FRONT",
+       "explicacion": "Aseguradora que emite por cuenta de otra",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 05:51: se registra si aplica"
+      }
+     ]
+    },
+    {
+     "nombre": "Fechas",
+     "columnas": [
+      {
+       "clave": "SIN-M",
+       "letra": "M",
+       "titulo": "FECHA DE OCURRENCIA",
+       "explicacion": "Fecha en que ocurrió el siniestro",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 06:11; Sesión con el equipo de siniestros, 7 de diciembre, minuto 13:16: si falta, se pide al bróker"
+      },
+      {
+       "clave": "SIN-N",
+       "letra": "N",
+       "titulo": "FECHA NOTIFICACIÓN A DYNAMIC",
+       "explicacion": "Fecha en que llegó el aviso",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 06:11"
+      },
+      {
+       "clave": "SIN-O",
+       "letra": "O",
+       "titulo": "FECHA REPORTE A REASEGURADOR",
+       "explicacion": "Fecha en que se reporta a la capacidad (fin de mes en cuentas como Épsilon)",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 06:28 a 07:10"
+      }
+     ]
+    },
+    {
+     "nombre": "Ajustadores y peritos",
+     "columnas": [
+      {
+       "clave": "SIN-P",
+       "letra": "P",
+       "titulo": "AJUSTADOR",
+       "explicacion": "Ajustador del siniestro",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 07:17 a 09:13"
+      },
+      {
+       "clave": "SIN-Q",
+       "letra": "Q",
+       "titulo": "AJUSTADOR 2",
+       "explicacion": "Segundo ajustador (por cambio o revisión)",
+       "sugerencia": "Opcional",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 09:19 a 11:16: se propone una lista sin límite"
+      },
+      {
+       "clave": "SIN-R",
+       "letra": "R",
+       "titulo": "PERITO / EXPERTO 1",
+       "explicacion": "Perito o experto que da segunda opinión",
+       "sugerencia": "Opcional",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 08:08"
+      },
+      {
+       "clave": "SIN-S",
+       "letra": "S",
+       "titulo": "PERITO / EXPERTO 2",
+       "explicacion": "Perito o experto adicional",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-T",
+       "letra": "T",
+       "titulo": "PERITO / EXPERTO 3",
+       "explicacion": "Perito o experto adicional",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-U",
+       "letra": "U",
+       "titulo": "PERITO / EXPERTO 4",
+       "explicacion": "Perito o experto adicional",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-V",
+       "letra": "V",
+       "titulo": "PERITO / EXPERTO 5",
+       "explicacion": "Perito o experto adicional",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      }
+     ]
+    },
+    {
+     "nombre": "Vigencia y colocación",
+     "columnas": [
+      {
+       "clave": "SIN-W",
+       "letra": "W",
+       "titulo": "LOB",
+       "explicacion": "Línea de negocio (property, casualty, marine y otras)",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 11:21"
+      },
+      {
+       "clave": "SIN-X",
+       "letra": "X",
+       "titulo": "INICIO DE VIGENCIA SLIP",
+       "explicacion": "Inicio de la vigencia que afecta el siniestro",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 00:27: se elige con la fecha de ocurrencia"
+      },
+      {
+       "clave": "SIN-Y",
+       "letra": "Y",
+       "titulo": "FIN DE VIGENCIA SLIP",
+       "explicacion": "Fin de esa vigencia",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 12:20"
+      },
+      {
+       "clave": "SIN-Z",
+       "letra": "Z",
+       "titulo": "MONEDA SLIP",
+       "explicacion": "Moneda del slip",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 13:19"
+      },
+      {
+       "clave": "SIN-AA",
+       "letra": "AA",
+       "titulo": "TIPO DE CAMBIO",
+       "explicacion": "Tipo de cambio a dólares del día del registro",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 13:59 a 15:19: hoy se convierte fuera"
+      },
+      {
+       "clave": "SIN-AB",
+       "letra": "AB",
+       "titulo": "CAPACIDAD",
+       "explicacion": "Reasegurador que participa",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AC",
+       "letra": "AC",
+       "titulo": "NO. CLAIM REASEGURO",
+       "explicacion": "Número del siniestro en la capacidad",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AD",
+       "letra": "AD",
+       "titulo": "CAPA",
+       "explicacion": "Capa en la que participa Dynamic",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 15:19: se captura a mano"
+      },
+      {
+       "clave": "SIN-AE",
+       "letra": "AE",
+       "titulo": "TIPO DE REASEGURO",
+       "explicacion": "Tipo de contrato de reaseguro",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AF",
+       "letra": "AF",
+       "titulo": "BINDER",
+       "explicacion": "Binder de la capacidad",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AG",
+       "letra": "AG",
+       "titulo": "ID DE NEGOCIO DYNAMIC",
+       "explicacion": "Código DR de la cuenta, uno por vigencia y capa",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 15:34 a 16:13"
+      },
+      {
+       "clave": "SIN-AH",
+       "letra": "AH",
+       "titulo": "¿AFECTA EL AGREGADO?",
+       "explicacion": "Si el siniestro consume el agregado anual",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 21:02"
+      },
+      {
+       "clave": "SIN-AI",
+       "letra": "AI",
+       "titulo": "PARTICIPACIÓN",
+       "explicacion": "Porcentaje de la capacidad sobre el 100 %",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 17:50: también se registra la participación cero"
+      },
+      {
+       "clave": "SIN-AJ",
+       "letra": "AJ",
+       "titulo": "MÁXIMA EXPOSICIÓN $USD",
+       "explicacion": "Máxima exposición por capa en dólares",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 22:24"
+      }
+     ]
+    },
+    {
+     "nombre": "Evento y ubicación",
+     "columnas": [
+      {
+       "clave": "SIN-AK",
+       "letra": "AK",
+       "titulo": "THIRD PARTY AFFECTED",
+       "explicacion": "Tercero afectado (responsabilidad civil)",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AL",
+       "letra": "AL",
+       "titulo": "CAUSA (RESUMIDA)",
+       "explicacion": "Causa en pocas palabras",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AM",
+       "letra": "AM",
+       "titulo": "DESCRIPCIÓN EVENTO",
+       "explicacion": "Qué pasó",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 23:49: se completa con la actualización"
+      },
+      {
+       "clave": "SIN-AN",
+       "letra": "AN",
+       "titulo": "CAT / REF SINIESTRO",
+       "explicacion": "Evento catastrófico o referencia agrupadora",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AO",
+       "letra": "AO",
+       "titulo": "DIRECCIÓN",
+       "explicacion": "Dirección del siniestro",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 24:04"
+      },
+      {
+       "clave": "SIN-AP",
+       "letra": "AP",
+       "titulo": "C.P.",
+       "explicacion": "Código postal",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AQ",
+       "letra": "AQ",
+       "titulo": "MUNICIPIO",
+       "explicacion": "Municipio",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AR",
+       "letra": "AR",
+       "titulo": "ESTADO",
+       "explicacion": "Estado o provincia",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AS",
+       "letra": "AS",
+       "titulo": "PAIS",
+       "explicacion": "País del siniestro",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      }
+     ]
+    },
+    {
+     "nombre": "Reservas",
+     "columnas": [
+      {
+       "clave": "SIN-AT",
+       "letra": "AT",
+       "titulo": "RESERVA BRUTA DAÑOS Y BI",
+       "explicacion": "Reserva bruta de daños e interrupción de negocio",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 26:45 a 28:59"
+      },
+      {
+       "clave": "SIN-AU",
+       "letra": "AU",
+       "titulo": "DEDUCIBLE DAÑOS Y BI",
+       "explicacion": "Deducible aplicable",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AV",
+       "letra": "AV",
+       "titulo": "COASEGURO DAÑOS Y BI",
+       "explicacion": "Coaseguro aplicable",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AW",
+       "letra": "AW",
+       "titulo": "RESERVA NETA TOTAL",
+       "explicacion": "Reserva neta de deducible y coaseguro",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-AX",
+       "letra": "AX",
+       "titulo": "RESERVA DE HONORARIOS",
+       "explicacion": "Reserva para honorarios de ajuste",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-AY",
+       "letra": "AY",
+       "titulo": "RESERVA FINAL + HONORARIOS",
+       "explicacion": "Reserva neta más honorarios",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-AZ",
+       "letra": "AZ",
+       "titulo": "RESERVA NETA 100% TOTAL US$",
+       "explicacion": "Reserva al 100 % en dólares",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas (con el tipo de cambio)"
+      },
+      {
+       "clave": "SIN-BA",
+       "letra": "BA",
+       "titulo": "RESERVA NETA POR PARTICIPACIÓN $US",
+       "explicacion": "Reserva que corresponde a la capacidad",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas (con la participación)"
+      },
+      {
+       "clave": "SIN-BB",
+       "letra": "BB",
+       "titulo": "RESERVA DE PÉRDIDA A LA PARTICIPACIÓN",
+       "explicacion": "Parte de pérdida a la participación",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-BC",
+       "letra": "BC",
+       "titulo": "RESERVA DE FEES A LA PARTICIPACIÓN",
+       "explicacion": "Parte de honorarios a la participación",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      }
+     ]
+    },
+    {
+     "nombre": "Pendiente de pago y pagos",
+     "columnas": [
+      {
+       "clave": "SIN-BD",
+       "letra": "BD",
+       "titulo": "PÉRDIDA PENDIENTE DE PAGO",
+       "explicacion": "Pérdida aprobada sin pagar",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BE",
+       "letra": "BE",
+       "titulo": "HONORARIOS PENDIENTES DE PAGO",
+       "explicacion": "Honorarios aprobados sin pagar",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BF",
+       "letra": "BF",
+       "titulo": "TOTAL PENDIENTE DE PAGO",
+       "explicacion": "Suma de lo pendiente",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-BG",
+       "letra": "BG",
+       "titulo": "PAGO DE PÉRDIDA",
+       "explicacion": "Monto pagado de pérdida",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BH",
+       "letra": "BH",
+       "titulo": "HONORARIOS AUSTADOR 1",
+       "explicacion": "Honorarios pagados al ajustador 1",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BI",
+       "letra": "BI",
+       "titulo": "HONORARIOS AJUSTADOR 2",
+       "explicacion": "Honorarios pagados al ajustador 2",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BJ",
+       "letra": "BJ",
+       "titulo": "PERITO / EXPERTO #1",
+       "explicacion": "Honorarios pagados al perito 1",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BK",
+       "letra": "BK",
+       "titulo": "PERITO / EXPERTO #2",
+       "explicacion": "Honorarios pagados al perito 2",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BL",
+       "letra": "BL",
+       "titulo": "PERITO / EXPERTO #3",
+       "explicacion": "Honorarios pagados al perito 3",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BM",
+       "letra": "BM",
+       "titulo": "PERITO / EXPERTO #4",
+       "explicacion": "Honorarios pagados al perito 4",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BN",
+       "letra": "BN",
+       "titulo": "PERITO / EXPERTO #5",
+       "explicacion": "Honorarios pagados al perito 5",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BO",
+       "letra": "BO",
+       "titulo": "PAGO TOTAL DE HONORARIOS",
+       "explicacion": "Suma de honorarios pagados",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-BP",
+       "letra": "BP",
+       "titulo": "TOTAL PAGADO",
+       "explicacion": "Pérdida más honorarios pagados",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-BQ",
+       "letra": "BQ",
+       "titulo": "GASTOS DE AJUSTE DYNAMIC",
+       "explicacion": "Gastos de ajuste propios de Dynamic",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BR",
+       "letra": "BR",
+       "titulo": "SALVAMENTOS",
+       "explicacion": "Salvamentos recuperados",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BS",
+       "letra": "BS",
+       "titulo": "RECUPERO SUBROGACIÓN",
+       "explicacion": "Recuperación por subrogación",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      }
+     ]
+    },
+    {
+     "nombre": "Totales, estatus y seguimiento",
+     "columnas": [
+      {
+       "clave": "SIN-BT",
+       "letra": "BT",
+       "titulo": "TOTAL OCURRIDO US$",
+       "explicacion": "Pagado más reserva",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-BU",
+       "letra": "BU",
+       "titulo": "FECHA DE ULTIMO PAGO",
+       "explicacion": "Fecha del último pago",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas (del último pago registrado)"
+      },
+      {
+       "clave": "SIN-BV",
+       "letra": "BV",
+       "titulo": "STATUS",
+       "explicacion": "Abierto, cerrado o reabierto",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BW",
+       "letra": "BW",
+       "titulo": "SUB ESTATUS",
+       "explicacion": "Detalle del estatus",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 43:21 a 44:16: medir por estatus y de qué lado está la tarea"
+      },
+      {
+       "clave": "SIN-BX",
+       "letra": "BX",
+       "titulo": "COMENTARIOS",
+       "explicacion": "Notas del seguimiento",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      },
+      {
+       "clave": "SIN-BY",
+       "letra": "BY",
+       "titulo": "ULTIMO SEGUIMIENTO",
+       "explicacion": "Fecha del último movimiento",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas (del registro de movimientos)"
+      },
+      {
+       "clave": "SIN-BZ",
+       "letra": "BZ",
+       "titulo": "FECHA DE PROXIMO SEGUIMIENTO",
+       "explicacion": "Fecha tentativa para volver a revisar",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 33:48 a 35:00: con ella se arma la lista del día"
+      },
+      {
+       "clave": "SIN-CA",
+       "letra": "CA",
+       "titulo": "RELEVANCIA",
+       "explicacion": "Marca de siniestro relevante",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 07:49"
+      },
+      {
+       "clave": "SIN-CB",
+       "letra": "CB",
+       "titulo": "EJECUTIVO",
+       "explicacion": "Dictaminadora asignada",
+       "sugerencia": "Obligatoria",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 27:31 a 28:26"
+      }
+     ]
+    },
+    {
+     "nombre": "Cierre mensual",
+     "columnas": [
+      {
+       "clave": "SIN-CC",
+       "letra": "CC",
+       "titulo": "Columna1",
+       "explicacion": "Columna sin título en el BDX",
+       "sugerencia": "Ya no se usa",
+       "fuente": "Propuesta: no tiene título ni uso conocido"
+      },
+      {
+       "clave": "SIN-CD",
+       "letra": "CD",
+       "titulo": "Columna2",
+       "explicacion": "Columna sin título en el BDX",
+       "sugerencia": "Ya no se usa",
+       "fuente": "Propuesta: no tiene título ni uso conocido"
+      },
+      {
+       "clave": "SIN-CE",
+       "letra": "CE",
+       "titulo": "Reserva del Mes Anterior",
+       "explicacion": "Reserva al cierre del mes anterior",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas (del histórico de reservas)"
+      },
+      {
+       "clave": "SIN-CF",
+       "letra": "CF",
+       "titulo": "Pagos Pendientes Mes Anterior",
+       "explicacion": "Pendiente al cierre del mes anterior",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-CG",
+       "letra": "CG",
+       "titulo": "Diferencia",
+       "explicacion": "Cambio contra el mes anterior",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-CH",
+       "letra": "CH",
+       "titulo": "Reserva a Disminuir",
+       "explicacion": "Disminución de reserva del mes",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-CI",
+       "letra": "CI",
+       "titulo": "Reserva a Incrementar",
+       "explicacion": "Incremento de reserva del mes",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-CJ",
+       "letra": "CJ",
+       "titulo": "Pagos Pendientes",
+       "explicacion": "Pendiente del mes",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-CK",
+       "letra": "CK",
+       "titulo": "Pagos / Ingresos",
+       "explicacion": "Pagos o ingresos del mes",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "SIN-CL",
+       "letra": "CL",
+       "titulo": "CIERRE MENSUAL",
+       "explicacion": "Marca del cierre mensual",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COB",
+   "nombre": "Cobranza",
+   "descripcion": "Columnas de la hoja Cobranza del BDX (un renglón por cobro a una capacidad).",
+   "grupos": [
+    {
+     "nombre": "Identificación del cobro",
+     "columnas": [
+      {
+       "clave": "COB-B",
+       "letra": "B",
+       "titulo": "FOLIO DE COBRO DYNAMIC",
+       "explicacion": "Folio interno del cobro",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: consecutivo del sistema"
+      },
+      {
+       "clave": "COB-C",
+       "letra": "C",
+       "titulo": "REFERENCIA SINIESTRO",
+       "explicacion": "Número DYN del siniestro",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-D",
+       "letra": "D",
+       "titulo": "ASEGURADO",
+       "explicacion": "Asegurado del siniestro",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se toma del siniestro"
+      },
+      {
+       "clave": "COB-E",
+       "letra": "E",
+       "titulo": "DEUDOR",
+       "explicacion": "Capacidad a la que se cobra",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-F",
+       "letra": "F",
+       "titulo": "Fronting",
+       "explicacion": "Aseguradora front, si aplica",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-G",
+       "letra": "G",
+       "titulo": "ORIGEN DEL PAGO",
+       "explicacion": "De dónde sale el pago",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-H",
+       "letra": "H",
+       "titulo": "# Offset/Loss Fund/Cash Call",
+       "explicacion": "Referencia del mecanismo de cobro",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-I",
+       "letra": "I",
+       "titulo": "TIPO DE PAGO",
+       "explicacion": "Cash call, offset o loss fund",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-J",
+       "letra": "J",
+       "titulo": "BENEFICIARIO",
+       "explicacion": "A quién se paga",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      }
+     ]
+    },
+    {
+     "nombre": "Montos",
+     "columnas": [
+      {
+       "clave": "COB-K",
+       "letra": "K",
+       "titulo": "COBRO AL 100%",
+       "explicacion": "Monto al 100 %",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-L",
+       "letra": "L",
+       "titulo": "PARTICIPACIÓN DE CAPACIDAD",
+       "explicacion": "Porcentaje de la capacidad",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se toma de la colocación del siniestro"
+      },
+      {
+       "clave": "COB-M",
+       "letra": "M",
+       "titulo": "COBRO MONEDA ORIGINAL",
+       "explicacion": "Monto en la moneda original",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-N",
+       "letra": "N",
+       "titulo": "MONEDA",
+       "explicacion": "Moneda original",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-O",
+       "letra": "O",
+       "titulo": "TIPO DE CAMBIO A US$",
+       "explicacion": "Tipo de cambio a dólares",
+       "sugerencia": "Obligatoria",
+       "fuente": "Recorrido del alta, 8 de diciembre, minuto 31:46: se toma del banco central"
+      },
+      {
+       "clave": "COB-P",
+       "letra": "P",
+       "titulo": "COBRO $USD POR PARTICIPACIÓN",
+       "explicacion": "Monto en dólares a la participación",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "COB-Q",
+       "letra": "Q",
+       "titulo": "FOLIO DE COBRO / FACTURA",
+       "explicacion": "Invoice o nota de débito",
+       "sugerencia": "Si se tiene",
+       "fuente": "Recorrido del alta, 8 de diciembre, minutos 46:59 a 48:30"
+      }
+     ]
+    },
+    {
+     "nombre": "Fechas y pago",
+     "columnas": [
+      {
+       "clave": "COB-R",
+       "letra": "R",
+       "titulo": "FECHA DE COBRO A DYNAMIC",
+       "explicacion": "Fecha en que se cobró a Dynamic",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-S",
+       "letra": "S",
+       "titulo": "FECHA DE COBRO A CAPACIDADES",
+       "explicacion": "Fecha en que se cobró a las capacidades",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-T",
+       "letra": "T",
+       "titulo": "FECHA DE RECEPCIÓN DE PAGO",
+       "explicacion": "Fecha en que llegó el pago",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-U",
+       "letra": "U",
+       "titulo": "FECHA DE SOLICITUD DE PAGO A FINANZAS",
+       "explicacion": "Fecha de la solicitud a finanzas",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-V",
+       "letra": "V",
+       "titulo": "FECHA DE PAGO DYNAMIC",
+       "explicacion": "Fecha del pago de Dynamic",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-W",
+       "letra": "W",
+       "titulo": "No. Transacción Bancaria",
+       "explicacion": "Número de la transferencia",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-X",
+       "letra": "X",
+       "titulo": "Confirmación de Pago",
+       "explicacion": "Comprobante de pago",
+       "sugerencia": "Si se tiene",
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 45:14: al cargarlo se genera el correo"
+      },
+      {
+       "clave": "COB-Y",
+       "letra": "Y",
+       "titulo": "ROE Pago Dynamic /Broker",
+       "explicacion": "Tipo de cambio del pago al bróker",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-Z",
+       "letra": "Z",
+       "titulo": "Total Pagado Dynamic / Broker",
+       "explicacion": "Total pagado al bróker",
+       "sugerencia": "Si se tiene",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-AA",
+       "letra": "AA",
+       "titulo": "Diferencia Cobrado/Pagado",
+       "explicacion": "Diferencia entre lo cobrado y lo pagado",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se obtiene de otras columnas"
+      },
+      {
+       "clave": "COB-AB",
+       "letra": "AB",
+       "titulo": "ESTATUS",
+       "explicacion": "Pendiente, cobrado, pagado o cancelado",
+       "sugerencia": "Obligatoria",
+       "fuente": ""
+      },
+      {
+       "clave": "COB-AC",
+       "letra": "AC",
+       "titulo": "EJECUTIVO",
+       "explicacion": "Dictaminadora responsable",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se toma del siniestro"
+      }
+     ]
+    },
+    {
+     "nombre": "Binder y comentarios",
+     "columnas": [
+      {
+       "clave": "COB-AD",
+       "letra": "AD",
+       "titulo": "BROKER",
+       "explicacion": "Bróker del siniestro",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se toma del siniestro"
+      },
+      {
+       "clave": "COB-AE",
+       "letra": "AE",
+       "titulo": "BINDER",
+       "explicacion": "Binder de la capacidad",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se toma de la colocación del siniestro"
+      },
+      {
+       "clave": "COB-AF",
+       "letra": "AF",
+       "titulo": "DR DYNAMIC",
+       "explicacion": "Código DR de la cuenta",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: se toma del siniestro"
+      },
+      {
+       "clave": "COB-AG",
+       "letra": "AG",
+       "titulo": "INICIO DE VIGENCIA BINDER",
+       "explicacion": "Inicio de vigencia del binder",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: catálogo de binders"
+      },
+      {
+       "clave": "COB-AH",
+       "letra": "AH",
+       "titulo": "FIN DE VIGENCIA BINDER",
+       "explicacion": "Fin de vigencia del binder",
+       "sugerencia": "La calcula el sistema",
+       "fuente": "Propuesta: catálogo de binders"
+      },
+      {
+       "clave": "COB-AI",
+       "letra": "AI",
+       "titulo": "COMENTARIOS",
+       "explicacion": "Notas del cobro",
+       "sugerencia": "Opcional",
+       "fuente": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pendientes": [
+  {
+   "nombre": "Mesa de control",
+   "descripcion": "Las columnas de la lista de la mesa de control se agregan aquí cuando llegue la base de la mesa de control."
+  }
+ ]
+}

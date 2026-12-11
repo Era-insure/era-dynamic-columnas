@@ -1,14 +1,15 @@
-// Formulario de columnas de Dynamic: carga las columnas, guarda el avance en este navegador y envía las
-// respuestas al flujo DYN_ColumnasGuardar con el token de Microsoft Entra ID de la persona.
+// Formulario de Dynamic para Luis: primero valida las reglas del sistema de operación (hoja VAL, con sus propias
+// opciones) y luego las columnas obligatorias. Guarda el avance en este navegador y envía las respuestas al flujo
+// DYN_ColumnasGuardar con el token de Microsoft Entra ID de la persona.
 // Vista de prueba sin inicio de sesión: agregar ?demo=1 a la dirección (no envía nada).
-import config from "../config/config.js?v=1.2.0";
-import { crearAutenticacion } from "./auth.js?v=1.2.0";
+import config from "../config/config.js?v=1.3.0";
+import { crearAutenticacion } from "./auth.js?v=1.3.0";
 
 const $ = id => document.getElementById(id);
 const DEMO = new URLSearchParams(location.search).has("demo");
 let datos, sesion, auth;
 let estado = {};          // clave -> { decision, comentario, revisada }
-let hojaActiva = "SIN";
+let hojaActiva = null;     // la primera hoja del archivo (las reglas del sistema)
 let enviando = false;
 
 const slug = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
@@ -21,6 +22,10 @@ function leerLocal() {
 }
 
 const todas = () => datos.hojas.flatMap(h => h.grupos.flatMap(g => g.columnas.map(c => ({ ...c, hoja: h.nombre, hojaId: h.id }))));
+// Cada hoja puede traer sus propias opciones (la de reglas: De acuerdo, Ajustar, No aplica); si no, usa las generales
+const opcionesDe = hojaId => datos.hojas.find(h => h.id === hojaId)?.opciones || datos.opciones;
+const todasLasOpciones = () => [...new Map([...datos.hojas.flatMap(h => h.opciones || []), ...datos.opciones].map(o => [o.valor, o])).values()];
+const pideComentario = (st) => st.decision === "Ajustar" && !st.comentario?.trim();
 const revisadas = lista => lista.filter(c => estado[c.clave]?.revisada).length;
 
 function el(etiqueta, attrs = {}, ...hijos) {
@@ -50,7 +55,8 @@ function decidir(c, valor) {
   if (fila) {
     const nueva = filaColumna(c);
     fila.replaceWith(nueva);
-    nueva.querySelector("input:checked")?.focus({ preventScroll: true });
+    if (valor === "Ajustar" && !st.comentario) nueva.querySelector(".comentario textarea")?.focus({ preventScroll: true });
+    else nueva.querySelector("input:checked")?.focus({ preventScroll: true });
   }
   actualizarResumen();
 }
@@ -65,13 +71,14 @@ function pintarMapa() {
         const st = estado[c.clave];
         return el("button", { type: "button", class: `celda d-${slug(st.decision)} ${st.revisada ? "hecha" : ""}`,
           title: `${c.letra} · ${c.titulo}: ${st.decision}${st.revisada ? "" : " (sugerida, por revisar)"}`,
-          "aria-label": `Columna ${c.letra}, ${c.titulo}, ${st.decision}${st.revisada ? ", revisada" : ", por revisar"}`,
+          "aria-label": `${h.id === "VAL" ? "Punto" : "Columna"} ${c.letra}, ${c.titulo}, ${st.decision}${st.revisada ? ", revisada" : ", por revisar"}`,
           onclick: () => irA(h.id, c.clave) }, c.letra);
       })));
   }));
-  const conteo = Object.fromEntries(datos.opciones.map(o => [o.valor, 0]));
-  for (const c of todas()) if (estado[c.clave].revisada) conteo[estado[c.clave].decision]++;
-  $("leyenda").replaceChildren(...datos.opciones.map(o =>
+  const opciones = todasLasOpciones();
+  const conteo = Object.fromEntries(opciones.map(o => [o.valor, 0]));
+  for (const c of todas()) if (estado[c.clave].revisada) conteo[estado[c.clave].decision] = (conteo[estado[c.clave].decision] || 0) + 1;
+  $("leyenda").replaceChildren(...opciones.map(o =>
     el("li", { title: o.ayuda }, el("i", { class: `punto d-${slug(o.valor)}` }), `${o.valor} `, el("b", {}, conteo[o.valor]))));
 }
 
@@ -112,20 +119,23 @@ function filaColumna(c) {
   const nombre = "d-" + c.clave;
   const coincide = st.decision === c.sugerencia;
   const control = el("div", { class: "segmentado", role: "radiogroup", "aria-label": `Decisión para ${c.titulo}` },
-    datos.opciones.map(o => {
+    opcionesDe(c.hojaId).map(o => {
       const id = `${nombre}-${slug(o.valor)}`;
       return el("label", { for: id, class: `seg d-${slug(o.valor)}`, title: o.ayuda },
         el("input", { type: "radio", name: nombre, id, value: o.valor, checked: st.decision === o.valor, onchange: () => decidir(c, o.valor) }),
         el("span", {}, o.valor));
     }));
-  const comentario = el("textarea", { rows: 2, maxlength: 1000, placeholder: "Tu comentario sobre esta columna", "aria-label": `Comentario sobre ${c.titulo}`,
-    oninput: e => { st.comentario = e.target.value; guardarLocal(); } });
+  const esRegla = c.hojaId === "VAL";
+  const comentario = el("textarea", { rows: 2, maxlength: 1000, placeholder: st.decision === "Ajustar" ? "¿Cómo es en realidad? Por ejemplo, otro plazo, otra área o cuándo aplica" : `Tu comentario sobre ${esRegla ? "este punto" : "esta columna"}`,
+    "aria-label": `Comentario sobre ${c.titulo}`,
+    oninput: e => { st.comentario = e.target.value; guardarLocal(); aviso.hidden = !pideComentario(st); } });
   comentario.value = st.comentario || "";
-  const caja = el("div", { class: "comentario", hidden: !st.comentario }, comentario);
+  const caja = el("div", { class: "comentario", hidden: !st.comentario && st.decision !== "Ajustar" }, comentario);
+  const aviso = el("p", { class: "pide-comentario", hidden: !pideComentario(st) }, "Escribe qué cambia para que el ajuste se pueda aplicar.");
   const acciones = el("div", { class: "fila-acciones" },
     st.revisada ? null : el("button", { type: "button", class: "btn-confirmar", onclick: () => decidir(c, st.decision) }, "Confirmar sugerencia"),
     el("button", { type: "button", class: "btn-enlace", onclick: e => { caja.hidden = !caja.hidden; if (!caja.hidden) comentario.focus(); e.target.textContent = caja.hidden ? "Agregar comentario" : "Ocultar comentario"; } },
-      st.comentario ? "Ver comentario" : "Agregar comentario"));
+      !caja.hidden ? "Ocultar comentario" : st.comentario ? "Ver comentario" : "Agregar comentario"));
   const estadoTxt = !st.revisada ? "Por revisar" : coincide ? "Revisada" : "Cambiaste la sugerencia";
   return el("article", { class: `fila ${st.revisada ? "revisada" : ""} ${st.revisada && !coincide ? "cambiada" : ""}`, id: "fila-" + c.clave },
     el("div", { class: "letra", "aria-hidden": "true" }, c.letra),
@@ -136,7 +146,7 @@ function filaColumna(c) {
       el("p", { class: "explicacion" }, c.explicacion),
       control,
       el("p", { class: "fuente" }, `Sugerencia: ${c.sugerencia}. `, c.fuente || "Sin evidencia en las sesiones; decide tú."),
-      acciones, caja));
+      acciones, caja, aviso));
 }
 
 function pintarGrupos() {
@@ -160,9 +170,9 @@ function pintarGrupos() {
       : el("span", { class: "grupo-listo" }, "Grupo revisado");
     bloques.push(el("section", { class: "grupo", id: "grupo-" + i },
       el("header", { class: "grupo-cabeza" }, el("h2", {}, g.nombre), aceptar),
-      cols.map(c => filaColumna({ ...c, hoja: hoja.nombre }))));
+      cols.map(c => filaColumna({ ...c, hoja: hoja.nombre, hojaId: hoja.id }))));
   });
-  if (bloques.length === 1) bloques.push(el("section", { class: "vacio" }, el("p", {}, "Ninguna columna coincide. Borra la búsqueda o desmarca «Sólo por revisar».")));
+  if (bloques.length === 1) bloques.push(el("section", { class: "vacio" }, el("p", {}, "Nada coincide. Borra la búsqueda o desmarca «Sólo por revisar».")));
   cont.replaceChildren(...bloques);
 }
 
@@ -187,7 +197,9 @@ async function enviar() {
   if (enviando) return;
   const lista = todas();
   const faltan = lista.length - revisadas(lista);
-  if (faltan && !confirm(`Faltan ${faltan} columnas por revisar. Se envían con la sugerencia, marcadas como «por revisar». ¿Enviar de todos modos?`)) return;
+  const sinDetalle = lista.filter(c => pideComentario(estado[c.clave]));
+  if (sinDetalle.length && !confirm(`${sinDetalle.length} ${sinDetalle.length === 1 ? "punto marcado «Ajustar» no dice" : "puntos marcados «Ajustar» no dicen"} qué cambia (${sinDetalle.slice(0, 4).map(c => c.letra).join(", ")}${sinDetalle.length > 4 ? "…" : ""}). ¿Enviar de todos modos?`)) return;
+  if (faltan && !confirm(`Faltan ${faltan} puntos por revisar. Se envían con la sugerencia, marcados como «por revisar». ¿Enviar de todos modos?`)) return;
   const cuerpo = {
     formulario: config.formulario,
     versionApp: config.version,
@@ -240,6 +252,7 @@ async function iniciar() {
   }
   const corto = (sesion.nombre || "").split(" ")[0];
   $("nombreCorto").textContent = corto ? `, ${corto}` : "";
+  hojaActiva = datos.hojas[0].id;
   iniciarEstado();
   $("buscar").addEventListener("input", pintarGrupos);
   $("soloPendientes").addEventListener("change", pintarGrupos);

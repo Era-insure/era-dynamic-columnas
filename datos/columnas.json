@@ -25,6 +25,271 @@
  ],
  "hojas": [
   {
+   "id": "VAL",
+   "nombre": "Reglas del sistema",
+   "descripcion": "Primero valida lo que propone el sistema de operación: qué significa cada estatus y quién tiene la tarea, cuándo se marca una incidencia, en cuánto tiempo se atiende un ticket y algunas definiciones. Si algo no es así, marca «Ajustar» y escribe cómo es.",
+   "opciones": [
+    {
+     "valor": "De acuerdo",
+     "ayuda": "Así funciona o así debe funcionar"
+    },
+    {
+     "valor": "Ajustar",
+     "ayuda": "Escribe en el comentario qué cambia"
+    },
+    {
+     "valor": "No aplica",
+     "ayuda": "No corresponde a la operación de Dynamic"
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Estatus y quién tiene la tarea",
+     "columnas": [
+      {
+       "clave": "VAL-E1",
+       "letra": "E1",
+       "titulo": "Por identificar",
+       "explicacion": "Llegó un correo y todavía no se pudo ligar a un siniestro (sin referencia reconocible). Tiene la tarea: Mesa de control.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (439 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E2",
+       "letra": "E2",
+       "titulo": "Por completar",
+       "explicacion": "Faltan datos mínimos para dar de alta (por ejemplo la fecha de ocurrencia); se pidieron al bróker o a la cedente. Tiene la tarea: Bróker; también puede tenerla Cedente.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (18 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E3",
+       "letra": "E3",
+       "titulo": "En análisis",
+       "explicacion": "La dictaminadora revisa la información, la reserva y el siguiente paso; incluye siniestros abiertos con o sin reserva. Tiene la tarea: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (1,388 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E4",
+       "letra": "E4",
+       "titulo": "Esperando información",
+       "explicacion": "Se pidió información con fecha (informe, actualización, documentos, datos); la tarea está del lado externo. Tiene la tarea: Bróker; también puede tenerla Cedente, Ajustador o perito.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (457 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E5",
+       "letra": "E5",
+       "titulo": "Esperando a la capacidad",
+       "explicacion": "Se envió a la capacidad y se espera su visto bueno, autorización o confirmación de cierre. Tiene la tarea: Capacidad.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (227 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E6",
+       "letra": "E6",
+       "titulo": "Pago en proceso",
+       "explicacion": "Pago aprobado o anticipo en trámite; falta el comprobante de pago o el pago de honorarios. Tiene la tarea: Pagos y cobranza.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (136 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E7",
+       "letra": "E7",
+       "titulo": "Cobro en proceso",
+       "explicacion": "Se cobró a las capacidades y falta la recepción del pago (o hay un folio de cobro pendiente). Tiene la tarea: Capacidad.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (539 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E8",
+       "letra": "E8",
+       "titulo": "Reabierto",
+       "explicacion": "Siniestro cerrado o declinado que volvió a abrirse por nueva información, reserva o pago. Tiene la tarea: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (4 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E9",
+       "letra": "E9",
+       "titulo": "Cerrado",
+       "explicacion": "Sin reserva pendiente ni cobros abiertos; el motivo de cierre distingue pagado, sin afectación, retirado y otros; puede reabrirse. Tiene la tarea: Sin pendiente.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (961 renglones del BDX o de la lista de requerimientos en este estado)."
+      },
+      {
+       "clave": "VAL-E10",
+       "letra": "E10",
+       "titulo": "Declinado",
+       "explicacion": "Reclamación rechazada o sin cobertura técnica; puede reabrirse si hay nueva información. Tiene la tarea: Sin pendiente.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (17 renglones del BDX o de la lista de requerimientos en este estado)."
+      }
+     ]
+    },
+    {
+     "nombre": "Reglas de incidencias",
+     "columnas": [
+      {
+       "clave": "VAL-R1",
+       "letra": "R1",
+       "titulo": "Seguimiento vencido",
+       "explicacion": "La fecha del próximo seguimiento ya pasó y el siniestro sigue abierto. Severidad dinámica: media; alta si el atraso supera el umbral. Plazo: 7 días. Lo atiende: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta. En la carga el próximo seguimiento cae unos 30 a 31 días después del último (mediana 31, 718 siniestros con ambas fechas); una semana de atraso es cerca de un cuarto del ciclo."
+      },
+      {
+       "clave": "VAL-R2",
+       "letra": "R2",
+       "titulo": "Requerimiento vencido",
+       "explicacion": "Un requerimiento sigue sin respuesta con más de 15 días desde su recepción (estatus VENCIDO). Plazo: 15 días. Severidad: alta. Lo atiende: Mesa de control.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Umbral de 15 días ya usado en el catálogo versión 1.0.0 (propuesta). En la lista de requerimientos la mediana de respuesta es 6 días y el percentil 75, 32 días."
+      },
+      {
+       "clave": "VAL-R3",
+       "letra": "R3",
+       "titulo": "Correo sin ligar a un siniestro",
+       "explicacion": "Un correo de la bandeja lleva más de un día sin ligarse a un siniestro. Plazo: 1 días. Severidad: media. Lo atiende: Mesa de control.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta. La carga real no tiene este estatus; su evidencia son los 439 de 1,489 renglones de la lista de requerimientos que dicen «Asignar DYN…» (asignación pendiente). El umbral de un día es de la propuesta, no de una fuente."
+      },
+      {
+       "clave": "VAL-R4",
+       "letra": "R4",
+       "titulo": "Faltantes sin completar",
+       "explicacion": "El siniestro está «Por completar» y los datos mínimos siguen sin llegar después de más de 5 días. Plazo: 5 días. Severidad: media. Lo atiende: Bróker.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta. Los datos mínimos (fecha de ocurrencia, etc.) se piden al bróker o a la cedente; en la carga el aviso llega a reporte en mediana 4 días (percentil 75: 18), así que 5 días marca atraso frente al caso típico."
+      },
+      {
+       "clave": "VAL-R5",
+       "letra": "R5",
+       "titulo": "Siniestro estancado",
+       "explicacion": "El siniestro abierto lleva más de 60 días en el mismo estatus. Plazo: 60 días. Severidad: media. Lo atiende: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta, sin medición directa en la carga (el libro no guarda la fecha de cambio de estatus). El dato real de partida es la edad de los requerimientos abiertos: mediana 29 días, percentil 75 de 100."
+      },
+      {
+       "clave": "VAL-R6",
+       "letra": "R6",
+       "titulo": "Cobro sin pago de la capacidad",
+       "explicacion": "Una capacidad tiene saldo por cobrar mayor que cero y su último cobro enviado (DYN-COB-SOLICITADO) tiene más de 30 días. Plazo: 30 días. Severidad: alta. Lo atiende: Pagos y cobranza.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta. 30 días es el ciclo mensual de seguimiento observado; el cobro a la capacidad debería haberse pagado o reclamado de nuevo dentro de ese ciclo."
+      },
+      {
+       "clave": "VAL-R7",
+       "letra": "R7",
+       "titulo": "Acuse al bróker sin aviso previo a la capacidad",
+       "explicacion": "Se envió el acuse al bróker sin haber enviado antes el aviso a la capacidad. Plazo: sin plazo: se marca en cuanto pasa. Severidad: critica. Lo atiende: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Regla dicha en el recorrido del 8 de diciembre de 2026: el aviso a la capacidad va antes del acuse al bróker. Es la única regla que viene de la operación y no de una propuesta; la severidad crítica también es propuesta."
+      },
+      {
+       "clave": "VAL-R8",
+       "letra": "R8",
+       "titulo": "Siniestro relevante sin movimiento",
+       "explicacion": "Un siniestro relevante abierto no tiene eventos desde hace más de 30 días. Plazo: 30 días. Severidad: alta. Lo atiende: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta. Los relevantes concentran la reserva y se revisan en cada seguimiento mensual; 30 días sin eventos significa que se saltó una revisión."
+      },
+      {
+       "clave": "VAL-R9",
+       "letra": "R9",
+       "titulo": "En análisis sin ajustador",
+       "explicacion": "El siniestro lleva más de 15 días en análisis y no tiene ajustador ni perito registrado. Plazo: 15 días. Severidad: media. Lo atiende: Dictaminación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta. Mismo umbral de 15 días del requerimiento vencido; algunos siniestros pequeños no llevan ajustador, por eso la severidad es media y se valida con las dictaminadoras."
+      }
+     ]
+    },
+    {
+     "nombre": "Tiempos de respuesta de los tickets",
+     "columnas": [
+      {
+       "clave": "VAL-T1",
+       "letra": "T1",
+       "titulo": "Prioridad alta",
+       "explicacion": "Primera respuesta en 4 horas y solución en 24 horas.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta para el prototipo; no hay tiempos acordados todavía."
+      },
+      {
+       "clave": "VAL-T2",
+       "letra": "T2",
+       "titulo": "Prioridad media",
+       "explicacion": "Primera respuesta en 8 horas y solución en 72 horas.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta para el prototipo; no hay tiempos acordados todavía."
+      },
+      {
+       "clave": "VAL-T3",
+       "letra": "T3",
+       "titulo": "Prioridad baja",
+       "explicacion": "Primera respuesta en 24 horas y solución en 120 horas.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta para el prototipo; no hay tiempos acordados todavía."
+      },
+      {
+       "clave": "VAL-T4",
+       "letra": "T4",
+       "titulo": "Tipos de ticket",
+       "explicacion": "Los tickets se clasifican en: error en datos, solicitud de cambio o mejora, duda de operación, falla del sistema, acceso o permisos.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta para el prototipo."
+      }
+     ]
+    },
+    {
+     "nombre": "Definiciones por confirmar",
+     "columnas": [
+      {
+       "clave": "VAL-G1",
+       "letra": "G1",
+       "titulo": "Cash call",
+       "explicacion": "Un cash call es una solicitud de fondos a una capacidad para pagar un siniestro. En Dynamic es una de las tres formas de cobro a la capacidad, junto con el offset y el loss fund. La autorización de los cash call la da la capacidad. Cada cash call genera un folio de cobro con su estatus: pendiente, cobrado, pagado o cancelado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Definición general del reaseguro; falta confirmar cómo se usa en Dynamic."
+      },
+      {
+       "clave": "VAL-G2",
+       "letra": "G2",
+       "titulo": "Offset",
+       "explicacion": "Un offset es una compensación: en lugar de pedir dinero a la capacidad, el cobro se descuenta de saldos que Dynamic le debe a ella. Es una de las tres formas de cobro, junto con el cash call y el loss fund. La autorización también la da la capacidad, y suele ser para montos grandes. El equipo de siniestros valida cuándo se usa cada una.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Definición general del reaseguro; falta confirmar cómo se usa en Dynamic."
+      },
+      {
+       "clave": "VAL-G3",
+       "letra": "G3",
+       "titulo": "Loss fund",
+       "explicacion": "Un loss fund es un fondo de pérdidas: la capacidad deposita una cantidad de la que se pagan los siniestros y después se repone. Es la tercera forma de cobro junto con el cash call y el offset. Importa si el recupero repone el fondo completo o sólo la participación de la capacidad, porque cambia el monto del cobro. Cómo se usa en cada cuenta se valida con el equipo.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Definición general del reaseguro; falta confirmar cómo se usa en Dynamic."
+      },
+      {
+       "clave": "VAL-G4",
+       "letra": "G4",
+       "titulo": "Máxima exposición",
+       "explicacion": "La máxima exposición es el límite que puede llegar a pagar una capa por un siniestro. Se registra por capa en el alta y se convierte a dólares si el binder está en otra moneda. Sirve para ver si la reserva se acerca al tope y para decidir si el siniestro llega a la capa; si no llega, puede cerrarse sin afectación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Definición general del reaseguro; falta confirmar cómo se usa en Dynamic."
+      },
+      {
+       "clave": "VAL-G5",
+       "letra": "G5",
+       "titulo": "MGA",
+       "explicacion": "MGA significa agente general administrador, una agencia de suscripción que actúa con autoridad delegada de los reaseguradores. Dynamic opera como agencia de suscripción con esa autoridad: suscribe cuentas, firma un binder con cada capacidad y atiende los siniestros en su nombre. ERA presta el servicio de operación de siniestros a Dynamic. La definición es general del reaseguro y se valida con el equipo de siniestros, que conoce cómo opera cada cuenta.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Definición general del reaseguro; falta confirmar cómo se usa en Dynamic."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "SIN",
    "nombre": "Siniestros",
    "descripcion": "Columnas de la hoja Siniestros del BDX (una fila por siniestro y capacidad).",

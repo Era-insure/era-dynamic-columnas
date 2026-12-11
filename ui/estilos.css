@@ -219,3 +219,17 @@ textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padd
   .acceso-caja { padding: 32px 20px 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .cinta-celda { animation: none; background: var(--c); border-color: var(--c); color: var(--blanco); } }
+
+/* versión 1.3: hoja «Reglas del sistema» con sus propias opciones */
+:root { --acu: #0F7C86; --aju: #A65F00; --nap: #5B6475; }
+.celda.d-de-acuerdo { border-bottom: 3px solid var(--acu); } .celda.hecha.d-de-acuerdo { background: var(--acu); }
+.celda.d-ajustar { border-bottom: 3px solid var(--aju); } .celda.hecha.d-ajustar { background: var(--aju); }
+.celda.d-no-aplica { border-bottom: 3px solid var(--nap); } .celda.hecha.d-no-aplica { background: var(--nap); }
+.punto.d-de-acuerdo { background: var(--acu); } .punto.d-ajustar { background: var(--aju); } .punto.d-no-aplica { background: var(--nap); }
+.seg.d-de-acuerdo:has(input:checked) { background: var(--acu); }
+.seg.d-ajustar:has(input:checked) { background: var(--aju); }
+.seg.d-no-aplica:has(input:checked) { background: var(--nap); }
+.fila:not(.revisada) .seg.d-de-acuerdo:has(input:checked) { color: var(--acu); }
+.fila:not(.revisada) .seg.d-ajustar:has(input:checked) { color: var(--aju); }
+.fila:not(.revisada) .seg.d-no-aplica:has(input:checked) { color: var(--nap); }
+.pide-comentario { margin: 6px 0 0; color: var(--aju); font-size: 13px; font-weight: 600; }

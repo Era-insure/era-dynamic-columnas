@@ -27,7 +27,7 @@
   {
    "id": "VAL",
    "nombre": "Reglas del sistema",
-   "descripcion": "Primero valida lo que propone el sistema de operación: qué significa cada estatus y quién tiene la tarea, cuándo se marca una incidencia, en cuánto tiempo se atiende un ticket y algunas definiciones. Si algo no es así, marca «Ajustar» y escribe cómo es.",
+   "descripcion": "Primero valida las 99 reglas de negocio que usa el sistema de operación: estatus y quién tiene la tarea, cambios de estatus, reglas del alta, principios, cómo se lee el BDX, cobranza y cierre, requerimientos, plazos y algunas definiciones. Si algo no es así, marca «Ajustar» y escribe cómo es.",
    "opciones": [
     {
      "valor": "De acuerdo",
@@ -52,7 +52,7 @@
        "titulo": "Por identificar",
        "explicacion": "Llegó un correo y todavía no se pudo ligar a un siniestro (sin referencia reconocible). Tiene la tarea: Mesa de control.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (439 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (439 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E2",
@@ -60,7 +60,7 @@
        "titulo": "Por completar",
        "explicacion": "Faltan datos mínimos para dar de alta (por ejemplo la fecha de ocurrencia); se pidieron al bróker o a la cedente. Tiene la tarea: Bróker; también puede tenerla Cedente.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (18 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (18 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E3",
@@ -68,7 +68,7 @@
        "titulo": "En análisis",
        "explicacion": "La dictaminadora revisa la información, la reserva y el siguiente paso; incluye siniestros abiertos con o sin reserva. Tiene la tarea: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (1,388 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (1,388 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E4",
@@ -76,7 +76,7 @@
        "titulo": "Esperando información",
        "explicacion": "Se pidió información con fecha (informe, actualización, documentos, datos); la tarea está del lado externo. Tiene la tarea: Bróker; también puede tenerla Cedente, Ajustador o perito.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (457 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (457 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E5",
@@ -84,7 +84,7 @@
        "titulo": "Esperando a la capacidad",
        "explicacion": "Se envió a la capacidad y se espera su visto bueno, autorización o confirmación de cierre. Tiene la tarea: Capacidad.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (227 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (227 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E6",
@@ -92,7 +92,7 @@
        "titulo": "Pago en proceso",
        "explicacion": "Pago aprobado o anticipo en trámite; falta el comprobante de pago o el pago de honorarios. Tiene la tarea: Pagos y cobranza.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (136 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (136 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E7",
@@ -100,7 +100,7 @@
        "titulo": "Cobro en proceso",
        "explicacion": "Se cobró a las capacidades y falta la recepción del pago (o hay un folio de cobro pendiente). Tiene la tarea: Capacidad.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (539 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (539 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E8",
@@ -108,7 +108,7 @@
        "titulo": "Reabierto",
        "explicacion": "Siniestro cerrado o declinado que volvió a abrirse por nueva información, reserva o pago. Tiene la tarea: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (4 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (4 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E9",
@@ -116,7 +116,7 @@
        "titulo": "Cerrado",
        "explicacion": "Sin reserva pendiente ni cobros abiertos; el motivo de cierre distingue pagado, sin afectación, retirado y otros; puede reabrirse. Tiene la tarea: Sin pendiente.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (961 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (961 renglones del BDX o de la lista de requerimientos en este estado)."
       },
       {
        "clave": "VAL-E10",
@@ -124,121 +124,714 @@
        "titulo": "Declinado",
        "explicacion": "Reclamación rechazada o sin cobertura técnica; puede reabrirse si hay nueva información. Tiene la tarea: Sin pendiente.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta del sistema con el catálogo sacado de la carga real (17 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real (17 renglones del BDX o de la lista de requerimientos en este estado)."
       }
      ]
     },
     {
-     "nombre": "Reglas de incidencias",
+     "nombre": "Cambios de estatus permitidos",
      "columnas": [
       {
-       "clave": "VAL-R1",
-       "letra": "R1",
+       "clave": "VAL-M1",
+       "letra": "M1",
+       "titulo": "Desde «Por identificar»",
+       "explicacion": "Puede pasar a: Por completar, En análisis.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M2",
+       "letra": "M2",
+       "titulo": "Desde «Por completar»",
+       "explicacion": "Puede pasar a: En análisis.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M3",
+       "letra": "M3",
+       "titulo": "Desde «En análisis»",
+       "explicacion": "Puede pasar a: Esperando información, Esperando a la capacidad, Pago en proceso, Cobro en proceso, Cerrado, Declinado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M4",
+       "letra": "M4",
+       "titulo": "Desde «Esperando información»",
+       "explicacion": "Puede pasar a: En análisis.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M5",
+       "letra": "M5",
+       "titulo": "Desde «Esperando a la capacidad»",
+       "explicacion": "Puede pasar a: En análisis, Pago en proceso, Cobro en proceso, Cerrado, Declinado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M6",
+       "letra": "M6",
+       "titulo": "Desde «Pago en proceso»",
+       "explicacion": "Puede pasar a: Cobro en proceso, En análisis, Cerrado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M7",
+       "letra": "M7",
+       "titulo": "Desde «Cobro en proceso»",
+       "explicacion": "Puede pasar a: Pago en proceso, En análisis, Cerrado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M8",
+       "letra": "M8",
+       "titulo": "Desde «Reabierto»",
+       "explicacion": "Puede pasar a: En análisis, Esperando información, Esperando a la capacidad, Pago en proceso, Cerrado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M9",
+       "letra": "M9",
+       "titulo": "Desde «Cerrado»",
+       "explicacion": "Puede pasar a: Reabierto.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      },
+      {
+       "clave": "VAL-M10",
+       "letra": "M10",
+       "titulo": "Desde «Declinado»",
+       "explicacion": "Puede pasar a: Reabierto.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema: cambios de estatus que se permiten."
+      }
+     ]
+    },
+    {
+     "nombre": "Reglas del alta y del registro",
+     "columnas": [
+      {
+       "clave": "VAL-A1",
+       "letra": "A1",
+       "titulo": "Campos del alta de un siniestro",
+       "explicacion": "El alta reemplaza la fila del bordereaux. Se captura la referencia de Dynamic (automática), la cuenta con su vigencia, la oficina de suscripción, el bróker, la cedente y el front si aplica, las fechas de ocurrencia y de reporte, la línea de negocio, la moneda con su monto original y tipo de cambio, la máxima exposición por capa, las capas y participaciones, los ajustadores y peritos, la descripción y ubicación, la fecha de próximo seguimiento y el aviso a la capacidad. Los campos salieron del recorrido de un alta real y están por validar.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A2",
+       "letra": "A2",
+       "titulo": "Qué campos del alta son obligatorios",
+       "explicacion": "Son obligatorios: la referencia de Dynamic (automática), la cuenta con su vigencia (el DR), la oficina de suscripción, el bróker, la fecha de ocurrencia, la fecha de reporte, la línea de negocio, la moneda con monto original y tipo de cambio, la máxima exposición por capa, las capas y participaciones, la fecha de próximo seguimiento en siniestros abiertos y el aviso a la capacidad antes del acuse al bróker. Si falta la fecha de ocurrencia, el siniestro queda Por completar con una solicitud al bróker.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A3",
+       "letra": "A3",
+       "titulo": "Campos recomendados, opcionales o que se completan después",
+       "explicacion": "El tipo de negocio (gobierno o privado) es recomendado y no bloquea el alta, porque a veces la información no viene o no depende del equipo. Los ajustadores y peritos y el reporte preliminar del ajustador son opcionales. La descripción del evento y la ubicación se completan cuando llega la actualización, sin bloquear el alta. También se permite registrar una capacidad con participación cero para que quede el antecedente.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A4",
+       "letra": "A4",
+       "titulo": "Fecha de reporte: qué fecha se captura",
+       "explicacion": "La fecha de reporte depende de la cuenta. Para las cuentas especiales que se reportan en el bordereaux mensual se captura el último día del mes. Para las demás va la fecha en que se manda el aviso, uno a uno. Qué cuentas, además de las ya conocidas, usan fecha de fin de mes es un pendiente por confirmar con el equipo de siniestros.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A5",
+       "letra": "A5",
+       "titulo": "Moneda, monto original y tipo de cambio",
+       "explicacion": "Cuando el slip está en dólares y la reserva llega en otra moneda, la conversión debe quedar registrada. El sistema guarda la moneda original, el monto original y el tipo de cambio del día del registro, tomado de una tabla por moneda y día con su fuente, por ejemplo el banco central. El aviso no trae tipo de cambio. Hoy la conversión se hace fuera de la base y no deja registro; por eso es uno de los pasos con más riesgo de error. Hay muchas monedas: dólar, peso mexicano y colombiano, quetzal, euro, sol y otras.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A6",
+       "letra": "A6",
+       "titulo": "Capas, participación y DR en el alta",
+       "explicacion": "La capa se captura a mano cuando la cuenta tiene varias, y existen cuentas en dos o tres capas. Cada vigencia y cada capa tiene su propio DR, y el formato del DR cambia por línea de negocio porque algunas líneas no estaban en Alpex y se subieron después con otro DR. Con la cuenta elegida, el sistema trae del catálogo las capacidades con su participación. Una capacidad con participación cero se registra igual para dejar antecedente. La máxima exposición por capa se convierte si el binder está en otra moneda.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A7",
+       "letra": "A7",
+       "titulo": "Ajustadores y peritos en el alta",
+       "explicacion": "El ajustador determina si el daño entra en la póliza; el perito es un experto que da una segunda opinión técnica. Históricamente el tope era de dos ajustadores y el nuevo pasaba a ser el segundo. El sistema permite agregar los que hagan falta, cada uno con su papel: ajustador, perito, revisor o despacho. Se elige de un catálogo con su historial, sin calificarlos de antemano. Si la participación de Dynamic es baja, la decisión de cambiar de ajustador no siempre es de ERA.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A8",
+       "letra": "A8",
+       "titulo": "Referencia de Dynamic (número DYN)",
+       "explicacion": "La referencia de Dynamic es un consecutivo que asigna la base de forma automática y sin choques. En el Excel, a veces dos personas toman el mismo número porque el libro no se refresca y una tiene que desasignarlo; la base elimina ese defecto. Un siniestro se puede encontrar también por la referencia del bróker, de la cedente, el DR, el número de Alpex, el requerimiento o el asegurado. Cada referencia es un siniestro, aunque un mismo bordereaux traiga muchos siniestros.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A9",
+       "letra": "A9",
+       "titulo": "Fecha de próximo seguimiento",
+       "explicacion": "Cada siniestro abierto tiene una fecha de próximo seguimiento. Es obligatoria mientras el siniestro está abierto y alimenta la vista de pendientes del día: cada día las dictaminadoras revisan los siniestros con seguimiento para hoy o vencido y mandan los recordatorios. Un seguimiento con más de siete días de atraso sube a severidad alta en la incidencia de seguimiento vencido.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A10",
+       "letra": "A10",
+       "titulo": "Avisar primero a la capacidad y después acusar al bróker",
+       "explicacion": "Regla de la operación: siempre se avisa primero a la capacidad y después se contesta al bróker, porque hubo casos de siniestros que nunca se avisaron a la capacidad. El sistema hace visible esta práctica para todas: el acuse al bróker se habilita después de registrar el aviso a la capacidad. Si un acuse queda registrado antes del aviso, se levanta la incidencia de acuse sin aviso previo, con severidad crítica.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A11",
+       "letra": "A11",
+       "titulo": "Qué dice el acuse al bróker",
+       "explicacion": "El acuse al bróker confirma que se recibió el aviso, sin que ello represente una aceptación de responsabilidad. Pide el reporte del ajustador y que se mantenga la referencia de Dynamic en la comunicación. Se genera como borrador con una plantilla homologada, sin datos de clientes, y la dictaminadora lo revisa y lo envía. Un acuse automático sin revisión no se hace.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A12",
+       "letra": "A12",
+       "titulo": "Cómo se liga un correo a un siniestro",
+       "explicacion": "El primer filtro de la mesa de control es mirar si el correo trae un número de siniestro: si lo trae, es un seguimiento. Si no lo trae, se busca en el bordereaux con la referencia del bróker o de la cedente. Si no existe, es un primer aviso. Hay correos sin referencia de Dynamic ni asegurado, por ejemplo una factura de honorarios, y entonces se abre el archivo, se busca el número de la cedente y se registra la tarea. Lo que no se logra ligar queda en Por identificar.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A13",
+       "letra": "A13",
+       "titulo": "Datos mínimos para dar de alta y duplicados",
+       "explicacion": "Se discutió generar el número de siniestro sólo si el correo trae cuatro datos básicos y, si no, crear una tarea de validación. Cuáles son esos cuatro datos es una pregunta abierta para el equipo. También preocupa cómo evitar duplicados cuando el mismo correo llega dos veces; por eso el sistema propone un aviso de posible correo duplicado. Un aviso sin fecha de ocurrencia queda Por completar y se pide el dato al bróker.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A14",
+       "letra": "A14",
+       "titulo": "Alpex y el slip: cuál manda",
+       "explicacion": "Siempre se valida en Alpex que la cuenta tenga cargada la información, pero Alpex no es la autoridad. Trae los slips firmados por la capacidad precargados, aunque a veces no coinciden con el slip real y se actualiza con atraso. Manda el slip y decide el equipo. En el sistema, los datos precargados desde Alpex quedan marcados como pendientes de validar, y el sistema sólo lee de Alpex; nunca lo corrige ni escribe en él.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A15",
+       "letra": "A15",
+       "titulo": "Cómo se asigna un siniestro",
+       "explicacion": "La asignación se hace por cuenta, por monto y por necesidad, pero no se aplica de forma estricta: en la práctica se cruzan por volumen. Cuenta el conocimiento histórico de las cuentas que siempre traen siniestros grandes y se reparten por sensibilidad. Un siniestro pequeño puede tomar mucho tiempo y uno catastrófico rompe cualquier regla, así que el número de referencias no mide la carga. La decisión final es de la mesa de control; el sistema sólo sugiere.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      },
+      {
+       "clave": "VAL-A16",
+       "letra": "A16",
+       "titulo": "Correo de notificación al cargar el comprobante de pago",
+       "explicacion": "El único correo automático que el equipo considera útil es el de notificación del pago. Al cargar el comprobante de pago con su fecha, el sistema genera el correo de notificación. Aun así se genera como borrador y la dictaminadora lo revisa y lo envía, según el principio de que el sistema propone y la persona decide. Queda registrado el evento de pago notificado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
+      }
+     ]
+    },
+    {
+     "nombre": "Principios de operación",
+     "columnas": [
+      {
+       "clave": "VAL-P1",
+       "letra": "P1",
+       "titulo": "No se cambia el proceso del equipo",
+       "explicacion": "El sistema registra cómo trabaja hoy el equipo de siniestros. Los cambios de proceso, si hacen falta, salen después de los datos que el propio registro produce, no de una decisión previa. Así el equipo no tiene que aprender un proceso nuevo para empezar a usar el sistema, y quien lo propone puede mostrar con evidencia por qué conviene cambiar algo.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P2",
+       "letra": "P2",
+       "titulo": "Primero registro y control, después automatización",
+       "explicacion": "El equipo y quien conduce el proyecto coinciden en que primero hay que pintar el proceso y tener control, y sólo después automatizar. Automatizar sin entender el proceso y sin revisar la información de entrada da rapidez sin hacer nada con la información. Por eso las primeras fases son bandeja, alta y estatus, y la automatización llega donde el equipo ve valor.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P3",
+       "letra": "P3",
+       "titulo": "Se mide el estatus y de qué lado está la tarea, no el tiempo total",
+       "explicacion": "El parámetro no es el tiempo total de un siniestro sino el estatus y el lado donde está la tarea: ERA, bróker, cedente, ajustador o capacidad. Así se puede demostrar cuándo el atraso es del bróker, de la cedente, del ajustador o de la capacidad y no del equipo. Un siniestro puede pasar semanas por idas y vueltas con un informe sin que sea falta de seguimiento.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P4",
+       "letra": "P4",
+       "titulo": "Se captura una sola vez",
+       "explicacion": "La lista de requerimientos de la mesa de control y el bordereaux dejan de llenarse por separado. Cada dato se captura una vez en el sistema y de ahí se alimentan los reportes y los entregables. Hoy un correo se copia a la lista y después se vuelve a capturar en el bordereaux, y por la doble captura puede haber diferencias entre ambos.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P5",
+       "letra": "P5",
+       "titulo": "Nada de Alpex entra sin que una persona lo valide",
+       "explicacion": "Alpex se consulta para precargar cuenta, vigencias y participaciones, pero manda el slip y decide el equipo. Los datos de Alpex no siempre coinciden con el slip y se actualizan con atraso, por eso quedan marcados como pendientes de validar hasta que una persona los confirma. Además, por regla del proyecto, el sistema sólo lee de Alpex y nunca escribe en él.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P6",
+       "letra": "P6",
+       "titulo": "Automatizar sólo donde el equipo ve valor",
+       "explicacion": "No habrá acuse ni asignación automáticos sin revisión. Lo único que el equipo pidió automatizar es el correo de notificación que se genera al cargar un comprobante de pago con su fecha. Todo lo demás se propone como ayuda, como una plantilla o una sugerencia, y la persona decide. Un acuse automático sin revisión puede hacer creer al bróker que el caso ya se atendió.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P7",
+       "letra": "P7",
+       "titulo": "El sistema propone, la persona decide y envía",
+       "explicacion": "Los correos se generan como borrador con una plantilla homologada, y la dictaminadora agrega las particularidades del caso y los manda ella. Lo mismo vale para la asignación: el sistema puede sugerir según cuenta, monto y conocimiento de la cuenta, pero la decisión final es siempre de la mesa de control. Ninguna acción que comunique algo a un tercero sale sin revisión humana.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P8",
+       "letra": "P8",
+       "titulo": "Todo movimiento deja huella",
+       "explicacion": "Cada cambio escribe un evento en el registro con el caso, la actividad de un catálogo, el responsable, la hora del servidor, la versión del componente, los objetos relacionados y el resultado. Con ese registro se hacen los reportes por estatus y la minería de procesos. Es una regla del proyecto: todo sistema nuevo nace con su registro de eventos, su catálogo de actividades y un exportador con reporte de calidad.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P9",
+       "letra": "P9",
+       "titulo": "No envía correos sin revisión",
+       "explicacion": "Un acuse automático da rapidez sin hacer nada con la información, y el bróker puede entender que el caso ya se atendió. Por eso los correos se generan como borrador a partir de plantillas, la dictaminadora agrega las particularidades y los envía. La única automatización que el equipo pidió es el correo de notificación al cargar un comprobante de pago, y también sale como borrador.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P10",
+       "letra": "P10",
+       "titulo": "No asigna automáticamente",
+       "explicacion": "La asignación depende de la complejidad y del conocimiento de la cuenta, no de un parámetro. El sistema puede sugerir y mostrar la carga de cada dictaminadora, pero la decisión es de la mesa de control. Las referencias no miden la carga: una puede traer un bordereaux con muchísimos siniestros y otra tener uno solo. Por eso se muestra la carga con su complejidad y no sólo el conteo.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P11",
+       "letra": "P11",
+       "titulo": "No califica a los ajustadores de antemano",
+       "explicacion": "El catálogo de ajustadores guarda su historial de siniestros, pero no lleva una calificación de confianza inicial. La experiencia del equipo sobre cada ajustador es de quien decide y el sistema sólo conserva con quién se trabajó, en qué casos y con qué papel. Así se evita sesgar la decisión. Si en el futuro el equipo quisiera calificarlos, sería una decisión nueva que se propondría con datos y no una regla inicial del sistema.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      },
+      {
+       "clave": "VAL-P12",
+       "letra": "P12",
+       "titulo": "No mide la productividad por número de siniestros",
+       "explicacion": "Un número de referencia puede traer un bordereaux de muchos siniestros, y un siniestro pequeño puede tomar mucho tiempo; uno catastrófico o una cuenta desbordada rompen cualquier regla. Por eso el sistema mide el estatus, el lado de la tarea y la complejidad, y no cuenta siniestros por persona como si fueran equivalentes. Un bordereaux de muchos siniestros bajo una sola referencia lo muestra bien.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Propuesta del sistema de operación."
+      }
+     ]
+    },
+    {
+     "nombre": "Cómo se lee el estatus del BDX",
+     "columnas": [
+      {
+       "clave": "VAL-B1",
+       "letra": "B1",
+       "titulo": "Estatus y subestatus vacíos",
+       "explicacion": "La fila existe pero sin estatus capturado; se propone «Por completar».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B2",
+       "letra": "B2",
+       "titulo": "STATUS = REOPENED",
+       "explicacion": "El libro ya distingue la reapertura; se conserva como «Reabierto».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B3",
+       "letra": "B3",
+       "titulo": "OPEN con NO RESERVE u OPEN RESERVE - NO PAYMENT",
+       "explicacion": "Siniestro abierto sin pago ni autorización pendiente; lo trabaja la dictaminadora.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B4",
+       "letra": "B4",
+       "titulo": "OPEN con PENDING AUTHORIZATION",
+       "explicacion": "La autorización de reservas y pagos la da la capacidad (reglas de negocio de la hoja Base de Datos del libro, sección «Solicitudes de pago»).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B5",
+       "letra": "B5",
+       "titulo": "OPEN con PAYMENT IN PROCESS, ADVANCED PAYMENT o LOSS PAID PENDING FEES",
+       "explicacion": "Hay un pago aprobado o un anticipo en trámite (nombre del subestatus).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B6",
+       "letra": "B6",
+       "titulo": "OPEN con un subestatus de cierre (no afectado, retirado, rechazado, pagado, cierre administrativo)",
+       "explicacion": "El libro lo conserva abierto hasta confirmar el cierre; la lista de requerimientos trae «cierre sin afectación, necesito correo a capacidad para confirmación de cierre».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B7",
+       "letra": "B7",
+       "titulo": "OPEN sin subestatus",
+       "explicacion": "Abierto sin más dato; se propone «En análisis».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B8",
+       "letra": "B8",
+       "titulo": "CLOSED con REJECTED CLAIM",
+       "explicacion": "Reclamación rechazada; estatus «Declinado» con motivo «Reclamación rechazada».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B9",
+       "letra": "B9",
+       "titulo": "CLOSED con NO TECHNICAL COVERAGE",
+       "explicacion": "Sin cobertura técnica; estatus «Declinado» con motivo «Sin cobertura técnica».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B10",
+       "letra": "B10",
+       "titulo": "CLOSED con pago de pérdida y honorarios o sin honorarios",
+       "explicacion": "Cierre normal con motivo «Pagado».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B11",
+       "letra": "B11",
+       "titulo": "CLOSED con honorarios sin pérdida o bajo deducible",
+       "explicacion": "Cierre con motivo «Sólo honorarios pagados».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B12",
+       "letra": "B12",
+       "titulo": "CLOSED con NOT AFFECTED, UNDER LAYER o UNDER DEDUCTIBLE",
+       "explicacion": "El siniestro no llegó a la capa; motivo «Sin afectación».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B13",
+       "letra": "B13",
+       "titulo": "CLOSED con WITHDRAWN o CANCELED",
+       "explicacion": "Retirado o cancelado; motivo «Retirado o cancelado».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B14",
+       "letra": "B14",
+       "titulo": "CLOSED con NO RESERVE",
+       "explicacion": "Se cerró sin haber tenido reserva; motivo «Cerrado sin reserva».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B15",
+       "letra": "B15",
+       "titulo": "CLOSED con ADMINISTRATIVE CLOSURE",
+       "explicacion": "Cierre administrativo; motivo «Cierre administrativo».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B16",
+       "letra": "B16",
+       "titulo": "CLOSED con un subestatus que contradice el cierre (reserva abierta, autorización pendiente, pago anticipado o honorarios pendientes)",
+       "explicacion": "Se conserva como «Cerrado» sin motivo y se reporta como combinación inconsistente para que el equipo la corrija.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B17",
+       "letra": "B17",
+       "titulo": "CLOSED sin subestatus",
+       "explicacion": "Cerrado sin más dato.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Cómo el sistema traduce STATUS y SUB ESTATUS del BDX a sus estatus; propuesta a partir de la carga real."
+      },
+      {
+       "clave": "VAL-B18",
+       "letra": "B18",
+       "titulo": "Siniestro con varias capacidades",
+       "explicacion": "Un siniestro con varias capacidades toma el estatus abierto más urgente en este orden: Reabierto, Pago en proceso, Esperando a la capacidad, Cobro en proceso, En análisis, Por completar. Si todas están cerradas, es Declinado sólo cuando todas lo están; si no, Cerrado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Regla para obtener un solo estatus por siniestro; propuesta."
+      },
+      {
+       "clave": "VAL-B19",
+       "letra": "B19",
+       "titulo": "Cerrado con cobros abiertos",
+       "explicacion": "Un siniestro cerrado o declinado con folios de cobro Pendiente o Cobrado pasa a «Cobro en proceso» (8 siniestros): la propuesta dice que «Cerrado» exige que no haya cobros abiertos.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Regla para obtener un solo estatus por siniestro; propuesta."
+      },
+      {
+       "clave": "VAL-B20",
+       "letra": "B20",
+       "titulo": "Requerimiento abierto en análisis",
+       "explicacion": "Un siniestro «En análisis» con un requerimiento abierto de informe, actualización o documentos pasa a «Esperando información»; con «Vo.bo pendiente» abierto, a «Esperando a la capacidad».",
+       "sugerencia": "De acuerdo",
+       "fuente": "Regla para obtener un solo estatus por siniestro; propuesta."
+      }
+     ]
+    },
+    {
+     "nombre": "Cobranza, pagos y cierre",
+     "columnas": [
+      {
+       "clave": "VAL-C1",
+       "letra": "C1",
+       "titulo": "Estatus de cobro «Pendiente»",
+       "explicacion": "Folio de cobro generado y todavía sin cobro a la capacidad.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Hoja Cobranza del BDX y propuesta del sistema."
+      },
+      {
+       "clave": "VAL-C2",
+       "letra": "C2",
+       "titulo": "Estatus de cobro «Cobrado»",
+       "explicacion": "Cobro enviado a la capacidad; falta la recepción del pago o su aplicación.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Hoja Cobranza del BDX y propuesta del sistema."
+      },
+      {
+       "clave": "VAL-C3",
+       "letra": "C3",
+       "titulo": "Estatus de cobro «Pagado»",
+       "explicacion": "Pago de la capacidad recibido y el cobro cerrado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Hoja Cobranza del BDX y propuesta del sistema."
+      },
+      {
+       "clave": "VAL-C4",
+       "letra": "C4",
+       "titulo": "Estatus de cobro «Cancelado»",
+       "explicacion": "Folio de cobro cancelado; no cuenta como cobro ni como recuperado.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Hoja Cobranza del BDX y propuesta del sistema."
+      },
+      {
+       "clave": "VAL-C5",
+       "letra": "C5",
+       "titulo": "Estatus de cobro «No aplica»",
+       "explicacion": "Capacidad con participación cero o todavía sin folio de cobro: se registra sólo como antecedente.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Hoja Cobranza del BDX y propuesta del sistema."
+      },
+      {
+       "clave": "VAL-C6",
+       "letra": "C6",
+       "titulo": "Formas de cobro a la capacidad",
+       "explicacion": "Se cobra a cada capacidad por cash call, offset, loss fund.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Hoja Cobranza del BDX."
+      },
+      {
+       "clave": "VAL-C7",
+       "letra": "C7",
+       "titulo": "Orden entre cobro y pago",
+       "explicacion": "En los folios pagados, la fecha de cobro a la capacidad es anterior o igual a la fecha de pago de Dynamic en 99.3 % de los casos (flujo normal: cobro, recepción, solicitud a finanzas y pago); el pago antes del cobro sería el caso de los anticipos (ADVANCED PAYMENT; interpretación). Se permiten ambos sentidos. Pago y cobro pueden ir en cualquier orden.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Fechas de cobro y pago del BDX; propuesta."
+      },
+      {
+       "clave": "VAL-C8",
+       "letra": "C8",
+       "titulo": "Motivos de cierre",
+       "explicacion": "Un siniestro cerrado o declinado lleva uno de estos motivos: Pagado (pérdida y honorarios), Sólo honorarios pagados, Sin afectación a la capa o bajo deducible, Retirado o cancelado, Cerrado sin reserva, Cierre administrativo, Reclamación rechazada, Sin cobertura técnica.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Subestatus de cierre del BDX agrupados; propuesta."
+      }
+     ]
+    },
+    {
+     "nombre": "Requerimientos de la mesa de control",
+     "columnas": [
+      {
+       "clave": "VAL-Q1",
+       "letra": "Q1",
+       "titulo": "Requerimiento «Aviso de siniestro»",
+       "explicacion": "Deja el siniestro en «En análisis (alta) / Por identificar si no hay referencia» y la tarea con Mesa de control (483 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q2",
+       "letra": "Q2",
+       "titulo": "Requerimiento «Visto bueno pendiente»",
+       "explicacion": "Deja el siniestro en «Esperando a la capacidad» y la tarea con Capacidad (63 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q3",
+       "letra": "Q3",
+       "titulo": "Requerimiento «Cobro o recordatorio de cobro»",
+       "explicacion": "Deja el siniestro en «Cobro en proceso» y la tarea con Capacidad (339 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q4",
+       "letra": "Q4",
+       "titulo": "Requerimiento «Informe del ajustador»",
+       "explicacion": "Deja el siniestro en «Esperando información (ajustador)» y la tarea con Ajustador o perito (214 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q5",
+       "letra": "Q5",
+       "titulo": "Requerimiento «Actualización de siniestro»",
+       "explicacion": "Deja el siniestro en «Esperando información (bróker)» y la tarea con Bróker (109 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q6",
+       "letra": "Q6",
+       "titulo": "Requerimiento «Documentos o comentarios»",
+       "explicacion": "Deja el siniestro en «Esperando información (cedente)» y la tarea con Cedente (134 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q7",
+       "letra": "Q7",
+       "titulo": "Requerimiento «Cierre de siniestro»",
+       "explicacion": "Deja el siniestro en «Esperando a la capacidad (confirmación de cierre)» y la tarea con Dictaminación (39 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q8",
+       "letra": "Q8",
+       "titulo": "Requerimiento «Otro»",
+       "explicacion": "Deja el siniestro en «En análisis» y la tarea con Dictaminación (108 de la lista de 2026).",
+       "sugerencia": "De acuerdo",
+       "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
+      },
+      {
+       "clave": "VAL-Q9",
+       "letra": "Q9",
+       "titulo": "Cuándo un requerimiento está abierto, cerrado o vencido",
+       "explicacion": "Abierto mientras no tiene fecha de respuesta, cerrado cuando la tiene y vencido si pasan más de 15 días sin respuesta.",
+       "sugerencia": "De acuerdo",
+       "fuente": "Lista de requerimientos: la mediana de respuesta es de 6 días; plazo propuesto."
+      }
+     ]
+    },
+    {
+     "nombre": "Plazos y alertas de la operación",
+     "columnas": [
+      {
+       "clave": "VAL-I1",
+       "letra": "I1",
        "titulo": "Seguimiento vencido",
-       "explicacion": "La fecha del próximo seguimiento ya pasó y el siniestro sigue abierto. Severidad dinámica: media; alta si el atraso supera el umbral. Plazo: 7 días. Lo atiende: Dictaminación.",
+       "explicacion": "La fecha del próximo seguimiento ya pasó y el siniestro sigue abierto. Plazo: 7 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta. En la carga el próximo seguimiento cae unos 30 a 31 días después del último (mediana 31, 718 siniestros con ambas fechas); una semana de atraso es cerca de un cuarto del ciclo."
       },
       {
-       "clave": "VAL-R2",
-       "letra": "R2",
+       "clave": "VAL-I2",
+       "letra": "I2",
        "titulo": "Requerimiento vencido",
-       "explicacion": "Un requerimiento sigue sin respuesta con más de 15 días desde su recepción (estatus VENCIDO). Plazo: 15 días. Severidad: alta. Lo atiende: Mesa de control.",
+       "explicacion": "Un requerimiento sigue sin respuesta con más de 15 días desde su recepción (estatus VENCIDO). Plazo: 15 días. Lo atiende: Mesa de control.",
        "sugerencia": "De acuerdo",
-       "fuente": "Umbral de 15 días ya usado en el catálogo versión 1.0.0 (propuesta). En la lista de requerimientos la mediana de respuesta es 6 días y el percentil 75, 32 días."
+       "fuente": "Umbral de 15 días ya usado en el catálogo versión 1.0.0. En la lista de requerimientos la mediana de respuesta es 6 días y el percentil 75, 32 días."
       },
       {
-       "clave": "VAL-R3",
-       "letra": "R3",
+       "clave": "VAL-I3",
+       "letra": "I3",
        "titulo": "Correo sin ligar a un siniestro",
-       "explicacion": "Un correo de la bandeja lleva más de un día sin ligarse a un siniestro. Plazo: 1 días. Severidad: media. Lo atiende: Mesa de control.",
+       "explicacion": "Un correo de la bandeja lleva más de un día sin ligarse a un siniestro. Plazo: 1 días. Lo atiende: Mesa de control.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta. La carga real no tiene este estatus; su evidencia son los 439 de 1,489 renglones de la lista de requerimientos que dicen «Asignar DYN…» (asignación pendiente). El umbral de un día es de la propuesta, no de una fuente."
       },
       {
-       "clave": "VAL-R4",
-       "letra": "R4",
+       "clave": "VAL-I4",
+       "letra": "I4",
        "titulo": "Faltantes sin completar",
-       "explicacion": "El siniestro está «Por completar» y los datos mínimos siguen sin llegar después de más de 5 días. Plazo: 5 días. Severidad: media. Lo atiende: Bróker.",
+       "explicacion": "El siniestro está «Por completar» y los datos mínimos siguen sin llegar después de más de 5 días. Plazo: 5 días. Lo atiende: Bróker.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta. Los datos mínimos (fecha de ocurrencia, etc.) se piden al bróker o a la cedente; en la carga el aviso llega a reporte en mediana 4 días (percentil 75: 18), así que 5 días marca atraso frente al caso típico."
       },
       {
-       "clave": "VAL-R5",
-       "letra": "R5",
+       "clave": "VAL-I5",
+       "letra": "I5",
        "titulo": "Siniestro estancado",
-       "explicacion": "El siniestro abierto lleva más de 60 días en el mismo estatus. Plazo: 60 días. Severidad: media. Lo atiende: Dictaminación.",
+       "explicacion": "El siniestro abierto lleva más de 60 días en el mismo estatus. Plazo: 60 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta, sin medición directa en la carga (el libro no guarda la fecha de cambio de estatus). El dato real de partida es la edad de los requerimientos abiertos: mediana 29 días, percentil 75 de 100."
       },
       {
-       "clave": "VAL-R6",
-       "letra": "R6",
+       "clave": "VAL-I6",
+       "letra": "I6",
        "titulo": "Cobro sin pago de la capacidad",
-       "explicacion": "Una capacidad tiene saldo por cobrar mayor que cero y su último cobro enviado (DYN-COB-SOLICITADO) tiene más de 30 días. Plazo: 30 días. Severidad: alta. Lo atiende: Pagos y cobranza.",
+       "explicacion": "Una capacidad tiene saldo por cobrar mayor que cero y su último cobro enviado (DYN-COB-SOLICITADO) tiene más de 30 días. Plazo: 30 días. Lo atiende: Pagos y cobranza.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta. 30 días es el ciclo mensual de seguimiento observado; el cobro a la capacidad debería haberse pagado o reclamado de nuevo dentro de ese ciclo."
       },
       {
-       "clave": "VAL-R7",
-       "letra": "R7",
+       "clave": "VAL-I7",
+       "letra": "I7",
        "titulo": "Acuse al bróker sin aviso previo a la capacidad",
-       "explicacion": "Se envió el acuse al bróker sin haber enviado antes el aviso a la capacidad. Plazo: sin plazo: se marca en cuanto pasa. Severidad: critica. Lo atiende: Dictaminación.",
+       "explicacion": "Se envió el acuse al bróker sin haber enviado antes el aviso a la capacidad. Plazo: se marca en cuanto pasa. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Regla dicha en el recorrido del 8 de diciembre de 2026: el aviso a la capacidad va antes del acuse al bróker. Es la única regla que viene de la operación y no de una propuesta; la severidad crítica también es propuesta."
       },
       {
-       "clave": "VAL-R8",
-       "letra": "R8",
+       "clave": "VAL-I8",
+       "letra": "I8",
        "titulo": "Siniestro relevante sin movimiento",
-       "explicacion": "Un siniestro relevante abierto no tiene eventos desde hace más de 30 días. Plazo: 30 días. Severidad: alta. Lo atiende: Dictaminación.",
+       "explicacion": "Un siniestro relevante abierto no tiene eventos desde hace más de 30 días. Plazo: 30 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta. Los relevantes concentran la reserva y se revisan en cada seguimiento mensual; 30 días sin eventos significa que se saltó una revisión."
       },
       {
-       "clave": "VAL-R9",
-       "letra": "R9",
+       "clave": "VAL-I9",
+       "letra": "I9",
        "titulo": "En análisis sin ajustador",
-       "explicacion": "El siniestro lleva más de 15 días en análisis y no tiene ajustador ni perito registrado. Plazo: 15 días. Severidad: media. Lo atiende: Dictaminación.",
+       "explicacion": "El siniestro lleva más de 15 días en análisis y no tiene ajustador ni perito registrado. Plazo: 15 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta. Mismo umbral de 15 días del requerimiento vencido; algunos siniestros pequeños no llevan ajustador, por eso la severidad es media y se valida con las dictaminadoras."
-      }
-     ]
-    },
-    {
-     "nombre": "Tiempos de respuesta de los tickets",
-     "columnas": [
-      {
-       "clave": "VAL-T1",
-       "letra": "T1",
-       "titulo": "Prioridad alta",
-       "explicacion": "Primera respuesta en 4 horas y solución en 24 horas.",
-       "sugerencia": "De acuerdo",
-       "fuente": "Propuesta para el prototipo; no hay tiempos acordados todavía."
-      },
-      {
-       "clave": "VAL-T2",
-       "letra": "T2",
-       "titulo": "Prioridad media",
-       "explicacion": "Primera respuesta en 8 horas y solución en 72 horas.",
-       "sugerencia": "De acuerdo",
-       "fuente": "Propuesta para el prototipo; no hay tiempos acordados todavía."
-      },
-      {
-       "clave": "VAL-T3",
-       "letra": "T3",
-       "titulo": "Prioridad baja",
-       "explicacion": "Primera respuesta en 24 horas y solución en 120 horas.",
-       "sugerencia": "De acuerdo",
-       "fuente": "Propuesta para el prototipo; no hay tiempos acordados todavía."
-      },
-      {
-       "clave": "VAL-T4",
-       "letra": "T4",
-       "titulo": "Tipos de ticket",
-       "explicacion": "Los tickets se clasifican en: error en datos, solicitud de cambio o mejora, duda de operación, falla del sistema, acceso o permisos.",
-       "sugerencia": "De acuerdo",
-       "fuente": "Propuesta para el prototipo."
       }
      ]
     },

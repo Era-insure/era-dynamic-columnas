@@ -52,7 +52,7 @@
        "titulo": "Por identificar",
        "explicacion": "Llegó un correo y todavía no se pudo ligar a un siniestro (sin referencia reconocible). Tiene la tarea: Mesa de control.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (439 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E2",
@@ -60,7 +60,7 @@
        "titulo": "Por completar",
        "explicacion": "Faltan datos mínimos para dar de alta (por ejemplo la fecha de ocurrencia); se pidieron al bróker o a la cedente. Tiene la tarea: Bróker; también puede tenerla Cedente.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (18 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E3",
@@ -68,7 +68,7 @@
        "titulo": "En análisis",
        "explicacion": "La dictaminadora revisa la información, la reserva y el siguiente paso; incluye siniestros abiertos con o sin reserva. Tiene la tarea: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (1,388 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E4",
@@ -76,7 +76,7 @@
        "titulo": "Esperando información",
        "explicacion": "Se pidió información con fecha (informe, actualización, documentos, datos); la tarea está del lado externo. Tiene la tarea: Bróker; también puede tenerla Cedente, Ajustador o perito.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (457 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E5",
@@ -84,7 +84,7 @@
        "titulo": "Esperando a la capacidad",
        "explicacion": "Se envió a la capacidad y se espera su visto bueno, autorización o confirmación de cierre. Tiene la tarea: Capacidad.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (227 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E6",
@@ -92,7 +92,7 @@
        "titulo": "Pago en proceso",
        "explicacion": "Pago aprobado o anticipo en trámite; falta el comprobante de pago o el pago de honorarios. Tiene la tarea: Pagos y cobranza.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (136 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E7",
@@ -100,7 +100,7 @@
        "titulo": "Cobro en proceso",
        "explicacion": "Se cobró a las capacidades y falta la recepción del pago (o hay un folio de cobro pendiente). Tiene la tarea: Capacidad.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (539 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E8",
@@ -108,7 +108,7 @@
        "titulo": "Reabierto",
        "explicacion": "Siniestro cerrado o declinado que volvió a abrirse por nueva información, reserva o pago. Tiene la tarea: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (4 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E9",
@@ -116,7 +116,7 @@
        "titulo": "Cerrado",
        "explicacion": "Sin reserva pendiente ni cobros abiertos; el motivo de cierre distingue pagado, sin afectación, retirado y otros; puede reabrirse. Tiene la tarea: Sin pendiente.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (961 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       },
       {
        "clave": "VAL-E10",
@@ -124,7 +124,7 @@
        "titulo": "Declinado",
        "explicacion": "Reclamación rechazada o sin cobertura técnica; puede reabrirse si hay nueva información. Tiene la tarea: Sin pendiente.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta con el catálogo sacado de la carga real (17 renglones del BDX o de la lista de requerimientos en este estado)."
+       "fuente": "Propuesta con el catálogo sacado de la carga real."
       }
      ]
     },
@@ -252,7 +252,7 @@
        "clave": "VAL-A5",
        "letra": "A5",
        "titulo": "Moneda, monto original y tipo de cambio",
-       "explicacion": "Cuando el slip está en dólares y la reserva llega en otra moneda, la conversión debe quedar registrada. El sistema guarda la moneda original, el monto original y el tipo de cambio del día del registro, tomado de una tabla por moneda y día con su fuente, por ejemplo el banco central. El aviso no trae tipo de cambio. Hoy la conversión se hace fuera de la base y no deja registro; por eso es uno de los pasos con más riesgo de error. Hay muchas monedas: dólar, peso mexicano y colombiano, quetzal, euro, sol y otras.",
+       "explicacion": "Cuando el slip está en dólares y la reserva llega en otra moneda, la conversión debe quedar registrada. El sistema guarda la moneda original, el monto original y el tipo de cambio del día del registro, tomado de una tabla por moneda y día con su fuente, por ejemplo el banco central. El aviso no trae tipo de cambio. Hay muchas monedas: dólar, peso mexicano y colombiano, quetzal, euro, sol y otras.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -260,7 +260,7 @@
        "clave": "VAL-A6",
        "letra": "A6",
        "titulo": "Capas, participación y DR en el alta",
-       "explicacion": "La capa se captura a mano cuando la cuenta tiene varias, y existen cuentas en dos o tres capas. Cada vigencia y cada capa tiene su propio DR, y el formato del DR cambia por línea de negocio porque algunas líneas no estaban en Alpex y se subieron después con otro DR. Con la cuenta elegida, el sistema trae del catálogo las capacidades con su participación. Una capacidad con participación cero se registra igual para dejar antecedente. La máxima exposición por capa se convierte si el binder está en otra moneda.",
+       "explicacion": "La capa se captura a mano cuando la cuenta tiene varias, y existen cuentas en dos o tres capas. Cada vigencia y cada capa tiene su propio DR, y el formato del DR cambia por línea de negocio. Con la cuenta elegida, el sistema trae del catálogo las capacidades con su participación. Una capacidad con participación cero se registra igual para dejar antecedente. La máxima exposición por capa se convierte si el binder está en otra moneda.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -276,7 +276,7 @@
        "clave": "VAL-A8",
        "letra": "A8",
        "titulo": "Referencia de Dynamic (número DYN)",
-       "explicacion": "La referencia de Dynamic es un consecutivo que asigna la base de forma automática y sin choques. En el Excel, a veces dos personas toman el mismo número porque el libro no se refresca y una tiene que desasignarlo; la base elimina ese defecto. Un siniestro se puede encontrar también por la referencia del bróker, de la cedente, el DR, el número de Alpex, el requerimiento o el asegurado. Cada referencia es un siniestro, aunque un mismo bordereaux traiga muchos siniestros.",
+       "explicacion": "La referencia de Dynamic es un consecutivo que asigna la base de forma automática y sin choques. Un siniestro se puede encontrar también por la referencia del bróker, de la cedente, el DR, el número de Alpex, el requerimiento o el asegurado. Cada referencia es un siniestro, aunque un mismo bordereaux traiga muchos siniestros.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -292,7 +292,7 @@
        "clave": "VAL-A10",
        "letra": "A10",
        "titulo": "Avisar primero a la capacidad y después acusar al bróker",
-       "explicacion": "Regla de la operación: siempre se avisa primero a la capacidad y después se contesta al bróker, porque hubo casos de siniestros que nunca se avisaron a la capacidad. El sistema hace visible esta práctica para todas: el acuse al bróker se habilita después de registrar el aviso a la capacidad. Si un acuse queda registrado antes del aviso, se levanta la incidencia de acuse sin aviso previo, con severidad crítica.",
+       "explicacion": "Regla de la operación: siempre se avisa primero a la capacidad y después se contesta al bróker. El sistema hace visible esta práctica para todas: el acuse al bróker se habilita después de registrar el aviso a la capacidad. Si un acuse queda registrado antes del aviso, se levanta la incidencia de acuse sin aviso previo, con severidad crítica.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -316,7 +316,7 @@
        "clave": "VAL-A13",
        "letra": "A13",
        "titulo": "Datos mínimos para dar de alta y duplicados",
-       "explicacion": "Se discutió generar el número de siniestro sólo si el correo trae cuatro datos básicos y, si no, crear una tarea de validación. Cuáles son esos cuatro datos es una pregunta abierta para el equipo. También preocupa cómo evitar duplicados cuando el mismo correo llega dos veces; por eso el sistema propone un aviso de posible correo duplicado. Un aviso sin fecha de ocurrencia queda Por completar y se pide el dato al bróker.",
+       "explicacion": "Se discutió generar el número de siniestro sólo si el correo trae cuatro datos básicos y, si no, crear una tarea de validación. Cuáles son esos cuatro datos es una pregunta abierta para el equipo. Cuando el mismo correo llega dos veces, el sistema propone un aviso de posible correo duplicado. Un aviso sin fecha de ocurrencia queda Por completar y se pide el dato al bróker.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -324,7 +324,7 @@
        "clave": "VAL-A14",
        "letra": "A14",
        "titulo": "Alpex y el slip: cuál manda",
-       "explicacion": "Siempre se valida en Alpex que la cuenta tenga cargada la información, pero Alpex no es la autoridad. Trae los slips firmados por la capacidad precargados, aunque a veces no coinciden con el slip real y se actualiza con atraso. Manda el slip y decide el equipo. En el sistema, los datos precargados desde Alpex quedan marcados como pendientes de validar, y el sistema sólo lee de Alpex; nunca lo corrige ni escribe en él.",
+       "explicacion": "Siempre se valida en Alpex que la cuenta tenga cargada la información, pero Alpex no es la autoridad. Trae los slips firmados por la capacidad precargados. Manda el slip y decide el equipo. En el sistema, los datos precargados desde Alpex quedan marcados como pendientes de validar, y el sistema sólo lee de Alpex; nunca lo corrige ni escribe en él.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -332,7 +332,7 @@
        "clave": "VAL-A15",
        "letra": "A15",
        "titulo": "Cómo se asigna un siniestro",
-       "explicacion": "La asignación se hace por cuenta, por monto y por necesidad, pero no se aplica de forma estricta: en la práctica se cruzan por volumen. Cuenta el conocimiento histórico de las cuentas que siempre traen siniestros grandes y se reparten por sensibilidad. Un siniestro pequeño puede tomar mucho tiempo y uno catastrófico rompe cualquier regla, así que el número de referencias no mide la carga. La decisión final es de la mesa de control; el sistema sólo sugiere.",
+       "explicacion": "La asignación se hace por cuenta, por monto y por necesidad, y también por volumen. Cuenta el conocimiento histórico de las cuentas que siempre traen siniestros grandes y se reparten por sensibilidad. Un siniestro pequeño puede tomar mucho tiempo y uno catastrófico rompe cualquier regla, así que el número de referencias no mide la carga. La decisión final es de la mesa de control; el sistema sólo sugiere.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema con lo levantado en las sesiones con el equipo de siniestros."
       },
@@ -361,7 +361,7 @@
        "clave": "VAL-P2",
        "letra": "P2",
        "titulo": "Primero registro y control, después automatización",
-       "explicacion": "El equipo y quien conduce el proyecto coinciden en que primero hay que pintar el proceso y tener control, y sólo después automatizar. Automatizar sin entender el proceso y sin revisar la información de entrada da rapidez sin hacer nada con la información. Por eso las primeras fases son bandeja, alta y estatus, y la automatización llega donde el equipo ve valor.",
+       "explicacion": "El equipo y quien conduce el proyecto coinciden en que primero va el registro del proceso y después la automatización. Automatizar sin entender el proceso y sin revisar la información de entrada da rapidez sin hacer nada con la información. Por eso las primeras fases son bandeja, alta y estatus, y la automatización llega donde el equipo ve valor.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema de operación."
       },
@@ -369,7 +369,7 @@
        "clave": "VAL-P3",
        "letra": "P3",
        "titulo": "Se mide el estatus y de qué lado está la tarea, no el tiempo total",
-       "explicacion": "El parámetro no es el tiempo total de un siniestro sino el estatus y el lado donde está la tarea: ERA, bróker, cedente, ajustador o capacidad. Así se puede demostrar cuándo el atraso es del bróker, de la cedente, del ajustador o de la capacidad y no del equipo. Un siniestro puede pasar semanas por idas y vueltas con un informe sin que sea falta de seguimiento.",
+       "explicacion": "El parámetro no es el tiempo total de un siniestro sino el estatus y el lado donde está la tarea: ERA, bróker, cedente, ajustador o capacidad. Así se ve en cada momento de qué lado está.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema de operación."
       },
@@ -377,7 +377,7 @@
        "clave": "VAL-P4",
        "letra": "P4",
        "titulo": "Se captura una sola vez",
-       "explicacion": "La lista de requerimientos de la mesa de control y el bordereaux dejan de llenarse por separado. Cada dato se captura una vez en el sistema y de ahí se alimentan los reportes y los entregables. Hoy un correo se copia a la lista y después se vuelve a capturar en el bordereaux, y por la doble captura puede haber diferencias entre ambos.",
+       "explicacion": "La lista de requerimientos de la mesa de control y el bordereaux dejan de llenarse por separado. Cada dato se captura una vez en el sistema y de ahí se alimentan los reportes y los entregables.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema de operación."
       },
@@ -385,7 +385,7 @@
        "clave": "VAL-P5",
        "letra": "P5",
        "titulo": "Nada de Alpex entra sin que una persona lo valide",
-       "explicacion": "Alpex se consulta para precargar cuenta, vigencias y participaciones, pero manda el slip y decide el equipo. Los datos de Alpex no siempre coinciden con el slip y se actualizan con atraso, por eso quedan marcados como pendientes de validar hasta que una persona los confirma. Además, por regla del proyecto, el sistema sólo lee de Alpex y nunca escribe en él.",
+       "explicacion": "Alpex se consulta para precargar cuenta, vigencias y participaciones, pero manda el slip y decide el equipo. Los datos de Alpex quedan marcados como pendientes de validar hasta que una persona los confirma. Además, por regla del proyecto, el sistema sólo lee de Alpex y nunca escribe en él.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema de operación."
       },
@@ -441,7 +441,7 @@
        "clave": "VAL-P12",
        "letra": "P12",
        "titulo": "No mide la productividad por número de siniestros",
-       "explicacion": "Un número de referencia puede traer un bordereaux de muchos siniestros, y un siniestro pequeño puede tomar mucho tiempo; uno catastrófico o una cuenta desbordada rompen cualquier regla. Por eso el sistema mide el estatus, el lado de la tarea y la complejidad, y no cuenta siniestros por persona como si fueran equivalentes. Un bordereaux de muchos siniestros bajo una sola referencia lo muestra bien.",
+       "explicacion": "Un número de referencia puede traer un bordereaux de muchos siniestros, y un siniestro pequeño puede tomar mucho tiempo; uno catastrófico rompe cualquier regla. Por eso el sistema mide el estatus, el lado de la tarea y la complejidad, y no cuenta siniestros por persona como si fueran equivalentes. Un bordereaux de muchos siniestros bajo una sola referencia lo muestra bien.",
        "sugerencia": "De acuerdo",
        "fuente": "Propuesta del sistema de operación."
       }
@@ -598,7 +598,7 @@
        "clave": "VAL-B19",
        "letra": "B19",
        "titulo": "Cerrado con cobros abiertos",
-       "explicacion": "Un siniestro cerrado o declinado con folios de cobro Pendiente o Cobrado pasa a «Cobro en proceso» (8 siniestros): la propuesta dice que «Cerrado» exige que no haya cobros abiertos.",
+       "explicacion": "Un siniestro cerrado o declinado con folios de cobro Pendiente o Cobrado pasa a «Cobro en proceso»: la propuesta dice que «Cerrado» exige que no haya cobros abiertos.",
        "sugerencia": "De acuerdo",
        "fuente": "Regla para obtener un solo estatus por siniestro; propuesta."
       },
@@ -667,7 +667,7 @@
        "clave": "VAL-C7",
        "letra": "C7",
        "titulo": "Orden entre cobro y pago",
-       "explicacion": "En los folios pagados, la fecha de cobro a la capacidad es anterior o igual a la fecha de pago de Dynamic en 99.3 % de los casos (flujo normal: cobro, recepción, solicitud a finanzas y pago); el pago antes del cobro sería el caso de los anticipos (ADVANCED PAYMENT; interpretación). Se permiten ambos sentidos. Pago y cobro pueden ir en cualquier orden.",
+       "explicacion": "En los folios pagados, la fecha de cobro a la capacidad suele ser anterior o igual a la fecha de pago de Dynamic (flujo normal: cobro, recepción, solicitud a finanzas y pago); el pago antes del cobro sería el caso de los anticipos (ADVANCED PAYMENT; interpretación). Se permiten ambos sentidos. Pago y cobro pueden ir en cualquier orden.",
        "sugerencia": "De acuerdo",
        "fuente": "Fechas de cobro y pago del BDX; propuesta."
       },
@@ -688,7 +688,7 @@
        "clave": "VAL-Q1",
        "letra": "Q1",
        "titulo": "Requerimiento «Aviso de siniestro»",
-       "explicacion": "Deja el siniestro en «En análisis (alta) / Por identificar si no hay referencia» y la tarea con Mesa de control (483 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «En análisis (alta) / Por identificar si no hay referencia» y la tarea con Mesa de control.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -696,7 +696,7 @@
        "clave": "VAL-Q2",
        "letra": "Q2",
        "titulo": "Requerimiento «Visto bueno pendiente»",
-       "explicacion": "Deja el siniestro en «Esperando a la capacidad» y la tarea con Capacidad (63 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «Esperando a la capacidad» y la tarea con Capacidad.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -704,7 +704,7 @@
        "clave": "VAL-Q3",
        "letra": "Q3",
        "titulo": "Requerimiento «Cobro o recordatorio de cobro»",
-       "explicacion": "Deja el siniestro en «Cobro en proceso» y la tarea con Capacidad (339 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «Cobro en proceso» y la tarea con Capacidad.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -712,7 +712,7 @@
        "clave": "VAL-Q4",
        "letra": "Q4",
        "titulo": "Requerimiento «Informe del ajustador»",
-       "explicacion": "Deja el siniestro en «Esperando información (ajustador)» y la tarea con Ajustador o perito (214 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «Esperando información (ajustador)» y la tarea con Ajustador o perito.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -720,7 +720,7 @@
        "clave": "VAL-Q5",
        "letra": "Q5",
        "titulo": "Requerimiento «Actualización de siniestro»",
-       "explicacion": "Deja el siniestro en «Esperando información (bróker)» y la tarea con Bróker (109 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «Esperando información (bróker)» y la tarea con Bróker.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -728,7 +728,7 @@
        "clave": "VAL-Q6",
        "letra": "Q6",
        "titulo": "Requerimiento «Documentos o comentarios»",
-       "explicacion": "Deja el siniestro en «Esperando información (cedente)» y la tarea con Cedente (134 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «Esperando información (cedente)» y la tarea con Cedente.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -736,7 +736,7 @@
        "clave": "VAL-Q7",
        "letra": "Q7",
        "titulo": "Requerimiento «Cierre de siniestro»",
-       "explicacion": "Deja el siniestro en «Esperando a la capacidad (confirmación de cierre)» y la tarea con Dictaminación (39 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «Esperando a la capacidad (confirmación de cierre)» y la tarea con Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -744,7 +744,7 @@
        "clave": "VAL-Q8",
        "letra": "Q8",
        "titulo": "Requerimiento «Otro»",
-       "explicacion": "Deja el siniestro en «En análisis» y la tarea con Dictaminación (108 de la lista de 2026).",
+       "explicacion": "Deja el siniestro en «En análisis» y la tarea con Dictaminación.",
        "sugerencia": "De acuerdo",
        "fuente": "Agrupación de los textos libres de la lista de requerimientos; propuesta."
       },
@@ -754,7 +754,7 @@
        "titulo": "Cuándo un requerimiento está abierto, cerrado o vencido",
        "explicacion": "Abierto mientras no tiene fecha de respuesta, cerrado cuando la tiene y vencido si pasan más de 15 días sin respuesta.",
        "sugerencia": "De acuerdo",
-       "fuente": "Lista de requerimientos: la mediana de respuesta es de 6 días; plazo propuesto."
+       "fuente": "Plazo propuesto."
       }
      ]
     },
@@ -767,7 +767,7 @@
        "titulo": "Seguimiento vencido",
        "explicacion": "La fecha del próximo seguimiento ya pasó y el siniestro sigue abierto. Plazo: 7 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta. En la carga el próximo seguimiento cae unos 30 a 31 días después del último (mediana 31, 718 siniestros con ambas fechas); una semana de atraso es cerca de un cuarto del ciclo."
+       "fuente": "Propuesta a partir del ciclo mensual de seguimiento."
       },
       {
        "clave": "VAL-I2",
@@ -775,7 +775,7 @@
        "titulo": "Requerimiento vencido",
        "explicacion": "Un requerimiento sigue sin respuesta con más de 15 días desde su recepción (estatus VENCIDO). Plazo: 15 días. Lo atiende: Mesa de control.",
        "sugerencia": "De acuerdo",
-       "fuente": "Umbral de 15 días ya usado en el catálogo versión 1.0.0. En la lista de requerimientos la mediana de respuesta es 6 días y el percentil 75, 32 días."
+       "fuente": "Propuesta: el mismo plazo de la primera versión del catálogo."
       },
       {
        "clave": "VAL-I3",
@@ -783,7 +783,7 @@
        "titulo": "Correo sin ligar a un siniestro",
        "explicacion": "Un correo de la bandeja lleva más de un día sin ligarse a un siniestro. Plazo: 1 días. Lo atiende: Mesa de control.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta. La carga real no tiene este estatus; su evidencia son los 439 de 1,489 renglones de la lista de requerimientos que dicen «Asignar DYN…» (asignación pendiente). El umbral de un día es de la propuesta, no de una fuente."
+       "fuente": "Propuesta."
       },
       {
        "clave": "VAL-I4",
@@ -791,7 +791,7 @@
        "titulo": "Faltantes sin completar",
        "explicacion": "El siniestro está «Por completar» y los datos mínimos siguen sin llegar después de más de 5 días. Plazo: 5 días. Lo atiende: Bróker.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta. Los datos mínimos (fecha de ocurrencia, etc.) se piden al bróker o a la cedente; en la carga el aviso llega a reporte en mediana 4 días (percentil 75: 18), así que 5 días marca atraso frente al caso típico."
+       "fuente": "Propuesta. Los datos mínimos, como la fecha de ocurrencia, se piden al bróker o a la cedente."
       },
       {
        "clave": "VAL-I5",
@@ -799,7 +799,7 @@
        "titulo": "Siniestro estancado",
        "explicacion": "El siniestro abierto lleva más de 60 días en el mismo estatus. Plazo: 60 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta, sin medición directa en la carga (el libro no guarda la fecha de cambio de estatus). El dato real de partida es la edad de los requerimientos abiertos: mediana 29 días, percentil 75 de 100."
+       "fuente": "Propuesta."
       },
       {
        "clave": "VAL-I6",
@@ -807,7 +807,7 @@
        "titulo": "Cobro sin pago de la capacidad",
        "explicacion": "Una capacidad tiene saldo por cobrar mayor que cero y su último cobro enviado (DYN-COB-SOLICITADO) tiene más de 30 días. Plazo: 30 días. Lo atiende: Pagos y cobranza.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta. 30 días es el ciclo mensual de seguimiento observado; el cobro a la capacidad debería haberse pagado o reclamado de nuevo dentro de ese ciclo."
+       "fuente": "Propuesta: un ciclo mensual de seguimiento."
       },
       {
        "clave": "VAL-I7",
@@ -823,7 +823,7 @@
        "titulo": "Siniestro relevante sin movimiento",
        "explicacion": "Un siniestro relevante abierto no tiene eventos desde hace más de 30 días. Plazo: 30 días. Lo atiende: Dictaminación.",
        "sugerencia": "De acuerdo",
-       "fuente": "Propuesta. Los relevantes concentran la reserva y se revisan en cada seguimiento mensual; 30 días sin eventos significa que se saltó una revisión."
+       "fuente": "Propuesta. Los relevantes se revisan en cada seguimiento mensual."
       },
       {
        "clave": "VAL-I9",
@@ -896,7 +896,7 @@
        "titulo": "REFERENCIA SINIESTRO",
        "explicacion": "Número DYN del siniestro",
        "sugerencia": "La calcula el sistema",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 18:18: hoy se asigna a mano y a veces se repite"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre"
       },
       {
        "clave": "SIN-B",
@@ -912,7 +912,7 @@
        "titulo": "NO. REFERENCIA BROKER",
        "explicacion": "Número con el que el bróker identifica el siniestro",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 04:52: sirve para ligar correos sin número DYN"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: sirve para ligar correos sin número DYN"
       },
       {
        "clave": "SIN-D",
@@ -920,7 +920,7 @@
        "titulo": "NO. REFERENCIA CEDENTE",
        "explicacion": "Número del siniestro en la cedente",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 05:00: se busca con él en el bordereaux"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: se busca con él en el bordereaux"
       }
      ]
     },
@@ -933,7 +933,7 @@
        "titulo": "ASEGURADO",
        "explicacion": "Nombre del asegurado",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 00:10"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-F",
@@ -941,7 +941,7 @@
        "titulo": "Tipo de Negocio",
        "explicacion": "Gobierno o privado",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 04:23: no siempre viene; no debe bloquear"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: no siempre viene; no debe bloquear"
       },
       {
        "clave": "SIN-G",
@@ -949,7 +949,7 @@
        "titulo": "Actividad",
        "explicacion": "Giro del asegurado",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 04:33"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-H",
@@ -957,7 +957,7 @@
        "titulo": "OFICINA",
        "explicacion": "Oficina de suscripción de Dynamic",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 04:40: siempre se llena"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: siempre se llena"
       },
       {
        "clave": "SIN-I",
@@ -973,7 +973,7 @@
        "titulo": "BROKER",
        "explicacion": "Bróker que manda la información",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 05:14"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-K",
@@ -989,7 +989,7 @@
        "titulo": "FRONT",
        "explicacion": "Aseguradora que emite por cuenta de otra",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 05:51: se registra si aplica"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: se registra si aplica"
       }
      ]
     },
@@ -1002,7 +1002,7 @@
        "titulo": "FECHA DE OCURRENCIA",
        "explicacion": "Fecha en que ocurrió el siniestro",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 06:11; Sesión con el equipo de siniestros, 7 de diciembre, minuto 13:16: si falta, se pide al bróker"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre; Sesión con el equipo de siniestros, 7 de diciembre: si falta, se pide al bróker"
       },
       {
        "clave": "SIN-N",
@@ -1010,15 +1010,15 @@
        "titulo": "FECHA NOTIFICACIÓN A DYNAMIC",
        "explicacion": "Fecha en que llegó el aviso",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 06:11"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-O",
        "letra": "O",
        "titulo": "FECHA REPORTE A REASEGURADOR",
-       "explicacion": "Fecha en que se reporta a la capacidad (fin de mes en cuentas como Épsilon)",
+       "explicacion": "Fecha en que se reporta a la capacidad (fin de mes en algunas cuentas)",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 06:28 a 07:10"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       }
      ]
     },
@@ -1031,7 +1031,7 @@
        "titulo": "AJUSTADOR",
        "explicacion": "Ajustador del siniestro",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 07:17 a 09:13"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-Q",
@@ -1039,7 +1039,7 @@
        "titulo": "AJUSTADOR 2",
        "explicacion": "Segundo ajustador (por cambio o revisión)",
        "sugerencia": "Opcional",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 09:19 a 11:16: se propone una lista sin límite"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: se propone una lista sin límite"
       },
       {
        "clave": "SIN-R",
@@ -1047,7 +1047,7 @@
        "titulo": "PERITO / EXPERTO 1",
        "explicacion": "Perito o experto que da segunda opinión",
        "sugerencia": "Opcional",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 08:08"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-S",
@@ -1092,7 +1092,7 @@
        "titulo": "LOB",
        "explicacion": "Línea de negocio (property, casualty, marine y otras)",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 11:21"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-X",
@@ -1100,7 +1100,7 @@
        "titulo": "INICIO DE VIGENCIA SLIP",
        "explicacion": "Inicio de la vigencia que afecta el siniestro",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 00:27: se elige con la fecha de ocurrencia"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: se elige con la fecha de ocurrencia"
       },
       {
        "clave": "SIN-Y",
@@ -1108,7 +1108,7 @@
        "titulo": "FIN DE VIGENCIA SLIP",
        "explicacion": "Fin de esa vigencia",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 12:20"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-Z",
@@ -1116,7 +1116,7 @@
        "titulo": "MONEDA SLIP",
        "explicacion": "Moneda del slip",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 13:19"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-AA",
@@ -1124,7 +1124,7 @@
        "titulo": "TIPO DE CAMBIO",
        "explicacion": "Tipo de cambio a dólares del día del registro",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 13:59 a 15:19: hoy se convierte fuera"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-AB",
@@ -1148,7 +1148,7 @@
        "titulo": "CAPA",
        "explicacion": "Capa en la que participa Dynamic",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 15:19: se captura a mano"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: se captura a mano"
       },
       {
        "clave": "SIN-AE",
@@ -1172,7 +1172,7 @@
        "titulo": "ID DE NEGOCIO DYNAMIC",
        "explicacion": "Código DR de la cuenta, uno por vigencia y capa",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 15:34 a 16:13"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-AH",
@@ -1180,7 +1180,7 @@
        "titulo": "¿AFECTA EL AGREGADO?",
        "explicacion": "Si el siniestro consume el agregado anual",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 21:02"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-AI",
@@ -1188,7 +1188,7 @@
        "titulo": "PARTICIPACIÓN",
        "explicacion": "Porcentaje de la capacidad sobre el 100 %",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 17:50: también se registra la participación cero"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: también se registra la participación cero"
       },
       {
        "clave": "SIN-AJ",
@@ -1196,7 +1196,7 @@
        "titulo": "MÁXIMA EXPOSICIÓN $USD",
        "explicacion": "Máxima exposición por capa en dólares",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 22:24"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       }
      ]
     },
@@ -1225,7 +1225,7 @@
        "titulo": "DESCRIPCIÓN EVENTO",
        "explicacion": "Qué pasó",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 23:49: se completa con la actualización"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: se completa con la actualización"
       },
       {
        "clave": "SIN-AN",
@@ -1241,7 +1241,7 @@
        "titulo": "DIRECCIÓN",
        "explicacion": "Dirección del siniestro",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 24:04"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-AP",
@@ -1286,7 +1286,7 @@
        "titulo": "RESERVA BRUTA DAÑOS Y BI",
        "explicacion": "Reserva bruta de daños e interrupción de negocio",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 26:45 a 28:59"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       },
       {
        "clave": "SIN-AU",
@@ -1528,7 +1528,7 @@
        "titulo": "SUB ESTATUS",
        "explicacion": "Detalle del estatus",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 43:21 a 44:16: medir por estatus y de qué lado está la tarea"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: medir por estatus y de qué lado está la tarea"
       },
       {
        "clave": "SIN-BX",
@@ -1552,7 +1552,7 @@
        "titulo": "FECHA DE PROXIMO SEGUIMIENTO",
        "explicacion": "Fecha tentativa para volver a revisar",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 33:48 a 35:00: con ella se arma la lista del día"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: con ella se arma la lista del día"
       },
       {
        "clave": "SIN-CA",
@@ -1560,7 +1560,7 @@
        "titulo": "RELEVANCIA",
        "explicacion": "Marca de siniestro relevante",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 07:49"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre"
       },
       {
        "clave": "SIN-CB",
@@ -1568,7 +1568,7 @@
        "titulo": "EJECUTIVO",
        "explicacion": "Dictaminadora asignada",
        "sugerencia": "Obligatoria",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 27:31 a 28:26"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre"
       }
      ]
     },
@@ -1782,7 +1782,7 @@
        "titulo": "TIPO DE CAMBIO A US$",
        "explicacion": "Tipo de cambio a dólares",
        "sugerencia": "Obligatoria",
-       "fuente": "Recorrido del alta, 8 de diciembre, minuto 31:46: se toma del banco central"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre: se toma del banco central"
       },
       {
        "clave": "COB-P",
@@ -1798,7 +1798,7 @@
        "titulo": "FOLIO DE COBRO / FACTURA",
        "explicacion": "Invoice o nota de débito",
        "sugerencia": "Si se tiene",
-       "fuente": "Recorrido del alta, 8 de diciembre, minutos 46:59 a 48:30"
+       "fuente": "Recorrido del alta con el equipo de siniestros, 8 de diciembre"
       }
      ]
     },
@@ -1859,7 +1859,7 @@
        "titulo": "Confirmación de Pago",
        "explicacion": "Comprobante de pago",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 45:14: al cargarlo se genera el correo"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: al cargarlo se genera el correo"
       },
       {
        "clave": "COB-Y",
@@ -1972,7 +1972,7 @@
        "titulo": "SINIESTRO",
        "explicacion": "Número DYN al que se liga el correo (en la hoja MENA se llama «Referencia Dynamic»)",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:24: entra tenga o no número de siniestro; Lista de requerimientos 2026, lleno en todos los renglones"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: entra tenga o no número de siniestro; Lista de requerimientos 2026, lleno en todos los renglones"
       },
       {
        "clave": "MES-B",
@@ -1980,7 +1980,7 @@
        "titulo": "Asegurado",
        "explicacion": "Asegurado del siniestro",
        "sugerencia": "Obligatoria",
-       "fuente": "Lista de requerimientos 2026, lleno en 1,379 de 1,380 renglones"
+       "fuente": "Lista de requerimientos 2026, lleno en casi todos los renglones"
       },
       {
        "clave": "MES-C",
@@ -1988,7 +1988,7 @@
        "titulo": "Requerimiento",
        "explicacion": "Qué pide el correo",
        "sugerencia": "Obligatoria",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:57; hoy mezcla el tipo con la referencia del bróker, por ejemplo «Aviso de siniestro (…)»"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre; trae el tipo y la referencia del bróker, por ejemplo «Aviso de siniestro (…)»"
       },
       {
        "clave": "MES-D",
@@ -1996,7 +1996,7 @@
        "titulo": "Fecha de recepción",
        "explicacion": "Cuándo llegó el correo",
        "sugerencia": "Obligatoria",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:59; Lista de requerimientos 2026, llena en todos los renglones"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre; Lista de requerimientos 2026, llena en todos los renglones"
       },
       {
        "clave": "MES-E",
@@ -2004,7 +2004,7 @@
        "titulo": "Fecha de respuesta",
        "explicacion": "Cuándo se atendió",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 03:00; se llena al contestar (1,328 de 1,380)"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre; se llena al contestar"
       },
       {
        "clave": "MES-F",
@@ -2012,7 +2012,7 @@
        "titulo": "Responsable",
        "explicacion": "Persona del equipo que atiende",
        "sugerencia": "Obligatoria",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 01:59 y 27:31: la asignación de la mesa de control"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: la asignación de la mesa de control"
       },
       {
        "clave": "MES-G",
@@ -2028,7 +2028,7 @@
        "titulo": "Relevantes",
        "explicacion": "Marca de siniestro relevante",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 07:49; Lista de requerimientos 2026, se usa en 24 renglones"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre; Lista de requerimientos 2026, se usa en algunos renglones"
       },
       {
        "clave": "MES-I",
@@ -2036,7 +2036,7 @@
        "titulo": "Comentarios",
        "explicacion": "Notas del seguimiento",
        "sugerencia": "Opcional",
-       "fuente": "Lista de requerimientos 2026, llenos en 908 de 1,380"
+       "fuente": "Lista de requerimientos 2026, llenos en parte de los renglones"
       },
       {
        "clave": "MES-J",
@@ -2044,7 +2044,7 @@
        "titulo": "Estatus",
        "explicacion": "Abierto o cerrado",
        "sugerencia": "Obligatoria",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minuto 02:45: todo lo que entra tiene una salida; Lista de requerimientos 2026, lleno en 840 de 1,380 y no existe en la hoja MENA"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: todo lo que entra tiene una salida; Lista de requerimientos 2026, lleno en parte de los renglones; no existe en la hoja MENA"
       }
      ]
     },
@@ -2065,7 +2065,7 @@
        "titulo": "Referencia del bróker o de la cedente",
        "explicacion": "Número que trae el correo cuando no viene el DYN",
        "sugerencia": "Si se tiene",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 04:45 a 05:21: hoy se busca a mano en el bordereaux"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: hoy se busca a mano en el bordereaux"
       },
       {
        "clave": "MES-N3",
@@ -2073,7 +2073,7 @@
        "titulo": "Quién tiene la tarea",
        "explicacion": "ERA, bróker, cedente, ajustador o capacidad",
        "sugerencia": "Obligatoria",
-       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre, minutos 43:21 a 44:16: medir por estatus y de qué lado está la tarea"
+       "fuente": "Sesión con el equipo de siniestros, 7 de diciembre: medir por estatus y de qué lado está la tarea"
       }
      ]
     }

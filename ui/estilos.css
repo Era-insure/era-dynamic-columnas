@@ -1,7 +1,7 @@
 /* Formulario de columnas de Dynamic. Elemento distintivo: el mapa del BDX (una celda por columna, como la
    fila de encabezados de Excel) que se pinta con el color de cada decisión. Lo demás, sobrio. */
 :root {
-  --marino: #150D5A; --violeta: #6855FF; --texto: #1F2033; --gris: #5B6075; --tenue: #8A8FA3;
+  --marino: #140D56; --violeta: #6556FD; --senal: #FC6F37; --texto: #1F2033; --gris: #5B6075; --tenue: #676C82;
   --linea: #E2E4EE; --fondo: #F4F5F9; --blanco: #FFFFFF;
   --obl: #3B2FC9; --sit: #0F7C86; --opc: #5B6475; --cal: #A65F00; --nou: #B42318;
   --letra: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
@@ -9,7 +9,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding-top: 72px; }
+html { scroll-padding: 72px 0 100px; }  /* lo que tapan el encabezado y el pie, que son fijos */
 body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.55 var(--letra); padding-bottom: 88px; }
 h1, h2, h3 { margin: 0; font-family: var(--display); }
 button { font: inherit; cursor: pointer; }
@@ -27,16 +27,77 @@ button { font: inherit; cursor: pointer; }
 .pantalla { min-height: 70vh; display: grid; place-items: center; padding: 24px; color: var(--gris); }
 .aviso { max-width: 1180px; margin: 16px auto 0; padding: 10px 16px; border-left: 4px solid var(--cal); background: #FFF6E8; color: #6B3E00; font-size: 14px; }
 
-/* portada con el mapa */
-.portada { max-width: 1180px; margin: 0 auto; padding: 32px 28px 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+/* portada: qué hay que hacer y sus dos partes */
+.portada { max-width: 1180px; margin: 0 auto; padding: 36px 28px 8px; }
 .portada h1 { font-size: 32px; line-height: 1.15; color: var(--marino); letter-spacing: -.015em; font-weight: 650; }
-.portada-texto p { max-width: 46ch; color: var(--gris); margin: 14px 0 0; }
+.portada p { max-width: 74ch; color: var(--gris); margin: 12px 0 0; }
+.partes { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; }
+.partes a { padding: 8px 0; color: var(--obl); text-underline-offset: 4px; font-variant-numeric: tabular-nums; }
+.partes a > span { color: var(--gris); margin-left: 6px; display: inline-block; }
+.parte { max-width: 1180px; margin: 0 auto; padding: 24px 28px 0; }
+.parte:focus { outline: none; }
+.parte > h2 { font-size: 26px; color: var(--marino); font-weight: 650; margin-bottom: 14px; }
+.parte-columnas { margin-top: 32px; padding-top: 32px; padding-bottom: 20px; }
+.parte-columnas > p { max-width: 74ch; color: var(--gris); margin: 0 0 16px; }
+
+/* dudas: a la izquierda qué se pregunta, a la derecha la respuesta */
+.grupo-dudas .grupo-cabeza { justify-content: flex-start; }
+.grupo-dudas .grupo-cabeza h3 { font-size: 19px; color: var(--marino); font-weight: 650; }
+.grupo-dudas > .celdas { display: flex; flex-wrap: wrap; gap: 4px; padding: 14px 0 0; }
+.grupo-dudas > summary { cursor: pointer; }
+.grupo-dudas > summary::after { content: "Ver"; margin-left: auto; color: var(--obl); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.grupo-dudas[open] > summary::after { content: "Ocultar"; }
+.grupo-dudas:not([open]) > summary { border-bottom: 0; }
+.celda.celda-duda { width: 32px; height: 32px; font-size: 13px; color: var(--texto); border-bottom: 3px solid var(--senal); }
+.celda.celda-duda.hecha { border-color: var(--marino); background: var(--marino); color: var(--blanco); }
+.duda { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 24px 0 20px; border-bottom: 1px solid var(--linea); transition: background-color .6s; }
+.duda:last-child { border-bottom: 0; }
+.duda.resaltada { background: #EFEDFF; }
+.duda .letra { height: 44px; align-content: center; line-height: 1.15; border-bottom: 3px solid var(--senal); }
+.duda .letra span { font-size: 12px; font-weight: 500; }
+.duda.contestada .letra { border-color: var(--marino); background: var(--marino); color: var(--blanco); }
+.duda h4 { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 600; color: var(--texto); }
+.duda dl { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px 16px; margin: 14px 0 0; font-size: 14px; }
+.duda dt { color: var(--gris); }
+.duda dd { margin: 0; }
+.duda dd .btn-enlace { display: block; text-align: left; font-size: 14px; }
+/* «Aceptar sugerencia» y «Contestada» ocupan el mismo lugar: al contestar no se mueve nada */
+.aceptar { display: grid; align-items: center; }
+.aceptar > * { grid-area: 1 / 1; }
+.aceptar .estado { color: var(--sit); font-weight: 600; font-size: 14px; }
+.aceptar .estado.falta { color: var(--cal); }
+.opciones { display: grid; gap: 4px; }
+.opcion { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; font-size: 14.5px; }
+.opcion:hover { border-color: var(--violeta); }
+.opcion input[type=radio] { width: 16px; height: 16px; margin: 0; flex: 0 0 auto; align-self: center; accent-color: var(--obl); }
+.opcion span { flex: 1 1 0; min-width: 0; }
+.opcion small { color: var(--gris); font-size: 12.5px; }
+.opcion:has(input[type=radio]:focus-visible) { outline: 3px solid var(--violeta); outline-offset: 1px; }
+.opcion input[type=radio]:focus-visible { outline: none; }
+/* la sugerencia sin aceptar se ve sólo con contorno; al contestar, llena */
+.opcion:has(input:checked) { border: 1px dashed var(--obl); }
+.duda:not(.contestada) .opcion input { accent-color: var(--tenue); }
+.contestada .opcion:has(input:checked) { border-style: solid; background: #EFEDFF; font-weight: 600; }
+.opcion .a-quien { flex: 1 1 130px; width: 130px; height: 32px; margin: -4px -4px -4px 0; border: 1px solid var(--gris); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 14.5px; font-weight: 400; background: var(--blanco); }
+.opcion .a-quien:focus-visible { outline: 3px solid var(--violeta); }
+.opcion:has(.a-quien) span { flex: 0 1 auto; }
+.duda .fila-acciones { min-height: 36px; }
+.duda .btn-confirmar { min-height: 36px; }
+.duda .fila-acciones .btn-enlace { min-height: 32px; }
+.quitar { margin-left: auto; }
+.invisible { visibility: hidden; }
+
+/* la columna que tiene una duda abierta */
+.duda-de-columna { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--senal); font-size: 13.5px; }
+.duda-de-columna.resuelta { border-left-color: var(--sit); }
+.duda-de-columna .btn-enlace { text-align: left; }
+.celda.con-duda { box-shadow: inset 0 3px 0 var(--senal); }
+.punto-duda { background: var(--senal); }
+
+/* mapa de las reglas y columnas */
 .mapa { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 18px 20px; }
-.mapa-cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-.mapa-cabeza p { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.mapa-cabeza strong { font-family: var(--display); font-size: 22px; color: var(--marino); }
-.barra { flex: 1; height: 6px; background: #E9E7FB; border-radius: 3px; overflow: hidden; }
-.barra span { display: block; height: 100%; width: 0; background: var(--violeta); transition: width .4s ease; }
+.barra { height: 6px; margin-bottom: 14px; background: #E9E7FB; border-radius: 3px; overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--violeta); transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(0, 0, 0, 1); }
 .mapa-hoja + .mapa-hoja { margin-top: 12px; }
 .mapa-nombre { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--texto); }
 .mapa-nombre span { font-weight: 400; color: var(--tenue); font-variant-numeric: tabular-nums; }
@@ -76,7 +137,9 @@ button { font: inherit; cursor: pointer; }
 #buscar { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; background: var(--blanco); }
 
 .grupos { min-width: 0; }
-.hoja-desc { margin: 8px 0 18px; color: var(--gris); font-size: 14px; }
+.hoja-cabeza { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 18px; }
+.hoja-cabeza .hoja-desc { flex: 1 1 320px; }
+.hoja-desc { margin: 0; color: var(--gris); font-size: 14px; }
 .grupo { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 6px 24px 8px; margin-bottom: 22px; }
 .grupo-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 12px; border-bottom: 1px solid var(--linea); flex-wrap: wrap; }
 .grupo-cabeza h2 { font-size: 19px; color: var(--marino); font-weight: 650; }
@@ -131,6 +194,7 @@ textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padd
 /* pie fijo */
 .pie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 16px; padding: 12px 28px; background: rgba(255, 255, 255, .96); border-top: 1px solid var(--linea); backdrop-filter: blur(6px); }
 .pie-avance { font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.pie-sin-enviar { margin-left: 14px; color: var(--texto); font-weight: 600; }
 .mensaje { flex: 1; font-size: 14px; }
 .mensaje.ok { color: var(--sit); font-weight: 600; }
 .mensaje.error { color: var(--nou); font-weight: 600; }
@@ -139,7 +203,10 @@ textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padd
 .btn-principal:disabled { opacity: .6; cursor: wait; }
 
 @media (max-width: 960px) {
-  .portada { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  .portada { padding: 24px 16px 4px; }
+  .parte { padding-left: 16px; padding-right: 16px; }
+  .duda { grid-template-columns: 44px minmax(0, 1fr); }
+  .duda-respuesta { grid-column: 2; }
   .portada h1 { font-size: 26px; }
   .cuerpo { grid-template-columns: 1fr; padding: 0 16px; gap: 12px; }
   .indice { position: static; }
@@ -151,12 +218,19 @@ textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padd
   .banda-titulo { font-size: 13px; }
   .sesion { width: 100%; justify-content: space-between; }
   .grupo { padding: 4px 14px 6px; }
+  .duda { gap: 12px; }
+  .duda dl { grid-template-columns: 1fr; gap: 0; }
+  .duda dd { margin-bottom: 8px; }
+  .opcion .a-quien { flex-basis: 100%; margin: 4px 0 0; }
+  .a-quien.invisible { display: none; }
+  .duda-respuesta { grid-column: 1 / -1; }
   .fila { grid-template-columns: 1fr; gap: 8px; }
   .letra { width: 48px; }
   .segmentado { display: flex; }
   .seg { flex: 1 1 auto; justify-content: center; }
   .pie { padding: 10px 16px; flex-wrap: wrap; gap: 6px; }
   .pie .btn-principal { width: 100%; }
+  .pie-sin-enviar { display: block; margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -233,3 +307,4 @@ textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padd
 .fila:not(.revisada) .seg.d-ajustar:has(input:checked) { color: var(--aju); }
 .fila:not(.revisada) .seg.d-no-aplica:has(input:checked) { color: var(--nap); }
 .pide-comentario { margin: 6px 0 0; color: var(--aju); font-size: 13px; font-weight: 600; }
+.duda .pide-comentario { margin: 0 0 6px; }

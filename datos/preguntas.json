@@ -1,0 +1,1268 @@
+{
+ "preguntas": [
+  {
+   "clave": "DUDA-01",
+   "importancia": "alta",
+   "pregunta": "¿Un cobro «Pagado» cuenta como recuperado aunque no tenga fecha de recepción?",
+   "porQue": "De aquí sale la cifra de lo recuperado",
+   "afecta": "Los cobros «Pagado» sin fecha de recepción",
+   "hoy": "Suma todos los «Pagado», igual que el tablero",
+   "columnas": [
+    "COB-T",
+    "COB-AB"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, basta con que diga «Pagado»",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "No, sólo cuando tenga fecha de recepción",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-02",
+   "importancia": "alta",
+   "pregunta": "¿Se suma un cobro pagado cuando quien lo debe no es una capacidad de ese siniestro?",
+   "porQue": "De la respuesta depende lo pagado y lo ocurrido del siniestro",
+   "afecta": "Los cobros cuyo deudor no está entre las capacidades del siniestro",
+   "hoy": "Lo guarda y lo marca, pero no lo suma, igual que el libro",
+   "columnas": [
+    "COB-E"
+   ],
+   "opciones": [
+    {
+     "texto": "No, hasta corregir quién lo debe",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Sí, se suma en el siniestro",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-03",
+   "importancia": "alta",
+   "pregunta": "¿En qué moneda se escribe «Total pagado» en Cobranza?",
+   "porQue": "De la moneda depende la diferencia entre lo cobrado y lo pagado",
+   "afecta": "Los cobros que traen «Total pagado»",
+   "hoy": "Guarda el número como viene y lo marca para confirmar la moneda",
+   "columnas": [
+    "COB-Z",
+    "COB-AA"
+   ],
+   "opciones": [
+    {
+     "texto": "Puede ser cualquiera, así que se captura la moneda en cada cobro",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Siempre en dólares",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Siempre en la moneda del cobro",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-04",
+   "importancia": "alta",
+   "pregunta": "¿Cada fila de «Máxima exposición» trae sólo la parte de esa capacidad, y se suman todas?",
+   "porQue": "En la mayoría de las filas la fórmula multiplica el límite por la participación, así que cada fila parece ser una parte. Donde el importe se repite, casi siempre también se repite la participación",
+   "afecta": "Las capas que vienen en varias filas",
+   "hoy": "Toma sólo la mayor de cada capa y suma las capas",
+   "columnas": [
+    "SIN-AI",
+    "SIN-AJ"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, cada fila es una parte y se suman todas",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No, el importe es de toda la capa y se cuenta una vez",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Depende de la capa, y se revisan una por una",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-05",
+   "importancia": "alta",
+   "pregunta": "¿Un siniestro sigue abierto si al menos una de sus capacidades sigue abierta?",
+   "porQue": "Cambia cuántos siniestros abiertos y cerrados se reportan",
+   "afecta": "Los siniestros con capacidades en distinto estatus",
+   "hoy": "Lo cuenta como abierto y marca las filas que no coinciden",
+   "columnas": [
+    "SIN-BV"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, basta con una abierta",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "No, manda la capacidad con mayor participación",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Se revisan uno por uno",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-08",
+   "importancia": "alta",
+   "pregunta": "¿Los cobros sin número de siniestro son movimientos del loss fund, y no de un siniestro?",
+   "porQue": "Si son del fondo, no hay nada que ligar",
+   "afecta": "Los cobros con tipo de pago «Recupero de Loss Fund»",
+   "hoy": "Los guarda en una lista de cobros por ligar",
+   "columnas": [
+    "COB-C",
+    "COB-I"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, son del fondo y no se ligan",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No, falta el dato y se ligan con el equipo",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Hay de los dos",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-10",
+   "importancia": "alta",
+   "pregunta": "¿Un número capturado en una columna que lleva fórmula es un ajuste a propósito?",
+   "porQue": "Si lo es, la fórmula no debe cambiarlo",
+   "afecta": "La diferencia entre lo cobrado y lo pagado, y la fecha del último pago",
+   "hoy": "Usa lo que da la fórmula y marca lo que traía el libro",
+   "columnas": [
+    "COB-AA",
+    "SIN-BU"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, y se captura el ajuste con su motivo",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No, vale lo que da la fórmula",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Se revisan uno por uno",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-13",
+   "importancia": "alta",
+   "pregunta": "¿Un requerimiento con fecha de respuesta está cerrado, aunque diga «Abierto» o no diga nada?",
+   "porQue": "Cambia cuántos requerimientos pendientes se ven",
+   "afecta": "Los requerimientos de la lista",
+   "hoy": "Lo cierra si tiene fecha de respuesta y conserva lo que decía",
+   "columnas": [
+    "MES-E",
+    "MES-J"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, manda la fecha de respuesta",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "No, manda el estatus escrito",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Se revisan uno por uno",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-23",
+   "importancia": "alta",
+   "pregunta": "Si el estatus de un cobro no es el que dicen sus fechas, ¿cuál vale?",
+   "porQue": "Cambia lo recuperado y lo que falta por cobrar",
+   "afecta": "Los cobros cuyo estatus y fechas no coinciden",
+   "hoy": "Usa el estatus escrito y marca el cobro",
+   "columnas": [
+    "COB-T",
+    "COB-V",
+    "COB-AB"
+   ],
+   "opciones": [
+    {
+     "texto": "El estatus escrito, y se corrigen las fechas",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Las fechas",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-25",
+   "importancia": "alta",
+   "pregunta": "¿Siguen vigentes los límites de la hoja «Procesos CLAIMS» para avisar a una capacidad por correo o en su relación periódica?",
+   "porQue": "De los límites depende cómo se le avisa a cada capacidad y cuándo se manda el acuse al bróker",
+   "afecta": "Los siniestros abiertos, según la capacidad",
+   "hoy": "Pide el aviso a la capacidad antes de cada acuse, sin distinguir por límite",
+   "columnas": [
+    "SIN-O",
+    "SIN-AB",
+    "SIN-BA"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí: arriba del límite por correo y abajo en la relación, y se agregan los de las demás capacidades",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Todas se avisan siempre por correo antes del acuse",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Los límites ya son otros",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-26",
+   "importancia": "alta",
+   "pregunta": "¿Cuándo se registra un cobro en Cobranza?",
+   "porQue": "De la respuesta depende desde qué fecha se ve pendiente un cobro",
+   "afecta": "Los cobros que manda el bróker",
+   "hoy": "Deja registrarlo desde que llega, como «Pendiente»",
+   "columnas": [
+    "COB-R",
+    "COB-S",
+    "COB-AB"
+   ],
+   "opciones": [
+    {
+     "texto": "Cuando llega el cobro del bróker, como «Pendiente»",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Cuando ya se revisó y se acepta",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Cuando se le cobra a la capacidad",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-27",
+   "importancia": "alta",
+   "pregunta": "Cuando ya pasó la fecha de próximo seguimiento de un siniestro, ¿qué toca hacer?",
+   "porQue": "De la respuesta depende qué sale en el trabajo del día y si se agrupa por bróker",
+   "afecta": "Los siniestros abiertos",
+   "hoy": "Los enseña uno por uno y, después de un plazo, los pone como importantes",
+   "columnas": [
+    "SIN-BZ"
+   ],
+   "opciones": [
+    {
+     "texto": "Volver a preguntar, y los del mismo bróker se preguntan juntos en una sola lista",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Revisar cada siniestro por separado",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Nada, porque esa fecha no se usa para dar seguimiento",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-32",
+   "importancia": "alta",
+   "pregunta": "¿De qué mes es la «Reserva del Mes Anterior» que trae el libro del 28 de diciembre?",
+   "porQue": "Contra ese saldo se compara la reserva de hoy, y hay que saber de qué mes es",
+   "afecta": "El cierre del mes",
+   "hoy": "La tomó como cierre de octubre",
+   "columnas": [
+    "SIN-CE",
+    "SIN-CF",
+    "SIN-CK"
+   ],
+   "opciones": [
+    {
+     "texto": "Es el cierre de noviembre",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Es el cierre de octubre",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Es de otra fecha, y la escribo abajo",
+     "hoy": false,
+     "sugerida": false,
+     "pideComentario": true
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-33",
+   "importancia": "alta",
+   "pregunta": "¿Lo que entra para reponer un loss fund cuenta como recuperado?",
+   "porQue": "Es dinero del fondo y no de un siniestro",
+   "afecta": "Los cobros que reponen un loss fund",
+   "hoy": "Lo suma en lo recuperado, igual que el tablero",
+   "columnas": [
+    "COB-I",
+    "COB-P"
+   ],
+   "opciones": [
+    {
+     "texto": "No, se enseña aparte como movimiento del fondo",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Sí, cuenta como recuperado",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-34",
+   "importancia": "alta",
+   "pregunta": "Cuando la capacidad paga una pérdida, ¿quién baja la reserva y cuándo?",
+   "porQue": "La reserva y lo pagado se suman en lo ocurrido",
+   "afecta": "Los siniestros con reserva que reciben un pago de pérdida",
+   "hoy": "Deja la reserva como está capturada",
+   "columnas": [
+    "SIN-AT",
+    "COB-T"
+   ],
+   "opciones": [
+    {
+     "texto": "Quien lleva el siniestro, el mismo día en que se registra el pago",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Quien lleva el siniestro, al hacer el cierre del mes",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "No se baja hasta que el siniestro termina",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-43",
+   "importancia": "alta",
+   "pregunta": "¿El número de un siniestro puede pasar a otro siniestro?",
+   "porQue": "Si un número cambia de siniestro, sus cobros, correos y requerimientos pueden quedar en el que no es",
+   "afecta": "Los siniestros que cambian de número",
+   "hoy": "Si el libro trae un número que en el sistema ya es de otro siniestro, no se guarda nada de ese libro y sale la lista de esos casos. Entra completo cuando se corrige el número, o el asegurado y la fecha",
+   "columnas": [
+    "SIN-A"
+   ],
+   "opciones": [
+    {
+     "texto": "No, un número ya dado no se vuelve a usar, y esos casos se corrigen",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Sí, mientras el siniestro no tenga cobros ni reserva",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Sí, siempre que haga falta",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-46",
+   "importancia": "alta",
+   "pregunta": "Cuando llega un correo que ya trae los documentos o el informe, ¿quién lo tiene que atender?",
+   "porQue": "De la respuesta depende en el trabajo de quién aparece lo que se recibe",
+   "afecta": "Los correos con documentos o con el informe del ajustador",
+   "hoy": "El correo pasa según su tipo: el de documentos, a la cedente, y el del informe, al ajustador",
+   "columnas": [
+    "MES-C",
+    "MES-F"
+   ],
+   "opciones": [
+    {
+     "texto": "Quien dictamina el siniestro, y sólo pasa a la cedente o al ajustador cuando se les pide algo",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "La cedente o el ajustador, como está",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "La mesa de control",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-06",
+   "importancia": "media",
+   "pregunta": "¿Qué fecha se toma cuando el libro no dice desde cuándo está en su estatus ni cuándo se cerró?",
+   "porQue": "Con esa fecha se mide cuánto tarda cada etapa",
+   "afecta": "Los siniestros cerrados",
+   "hoy": "Usa el último seguimiento como inicio y deja vacío el cierre",
+   "columnas": [
+    "SIN-BV",
+    "SIN-BY"
+   ],
+   "opciones": [
+    {
+     "texto": "El último seguimiento como inicio, y el cierre vacío hasta que se capture",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "El último seguimiento, también como fecha de cierre",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "El equipo completa la fecha de los cerrados",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-09",
+   "importancia": "media",
+   "pregunta": "Cuando dos filas del mismo siniestro traen un dato distinto, ¿cuál vale?",
+   "porQue": "El siniestro enseña un solo dato, y hay que saber cuál es el bueno",
+   "afecta": "Sobre todo el ejecutivo, la cedente y la fecha de notificación",
+   "hoy": "Conserva los dos, enseña uno y lo marca",
+   "columnas": [
+    "SIN-I",
+    "SIN-N",
+    "SIN-CB"
+   ],
+   "opciones": [
+    {
+     "texto": "Lo decide el equipo, caso por caso",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Vale la fila de más arriba",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Vale la fila con el último seguimiento",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-11",
+   "importancia": "media",
+   "pregunta": "¿Desde cuándo se cuentan los días de un cobro que la capacidad no ha pagado?",
+   "porQue": "De ahí sale el aviso de «Cobro sin pago de la capacidad»",
+   "afecta": "Los cobros con estatus «Cobrado»",
+   "hoy": "Cuenta desde que se registró en el sistema",
+   "columnas": [
+    "COB-S",
+    "COB-AB"
+   ],
+   "opciones": [
+    {
+     "texto": "Desde la fecha de cobro a capacidades",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Desde que se registró en el sistema",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-15",
+   "importancia": "media",
+   "pregunta": "¿La «cuenta» de un siniestro es su ID de negocio Dynamic?",
+   "porQue": "El libro no tiene una columna que se llame cuenta",
+   "afecta": "Todos los siniestros. Algunos traen más de un ID",
+   "hoy": "Separa una cuenta por cada ID de negocio",
+   "columnas": [
+    "SIN-AG"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, una cuenta por cada ID de negocio",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "No, la cuenta es el asegurado",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "No, la cuenta es la cedente",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-16",
+   "importancia": "media",
+   "pregunta": "¿Un guion, «N/A», «TBA» y «TBD» quieren decir lo mismo que vacío?",
+   "porQue": "Pueden decir «no aplica», «no se sabe» o «por definir», y de eso depende qué se pide después",
+   "afecta": "Las celdas de captura de Siniestros y Cobranza",
+   "hoy": "Los trata como vacío y conserva lo que decía la fila",
+   "columnas": [],
+   "opciones": [
+    {
+     "texto": "Guion y «N/A» sí, pero «TBA» y «TBD» son un dato por conseguir",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Todos son vacío",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Cada uno quiere decir algo distinto",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-17",
+   "importancia": "media",
+   "pregunta": "¿Qué motivo lleva un siniestro cerrado con un subestatus que no es de cierre?",
+   "porQue": "El motivo de cierre se toma del subestatus",
+   "afecta": "Los siniestros cerrados con un subestatus de siniestro abierto",
+   "hoy": "Lo deja cerrado y sin motivo",
+   "columnas": [
+    "SIN-BV",
+    "SIN-BW"
+   ],
+   "opciones": [
+    {
+     "texto": "Se queda sin motivo hasta que el equipo lo complete",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Sigue abierto y hay que reabrirlo",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Está cerrado y se corrige el subestatus",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-19",
+   "importancia": "media",
+   "pregunta": "Si la celda del ejecutivo trae dos nombres, ¿quién lleva el siniestro?",
+   "porQue": "El sistema le pone el siniestro a una sola persona",
+   "afecta": "Los siniestros con dos nombres en esa celda",
+   "hoy": "Toma el primer nombre",
+   "columnas": [
+    "SIN-CB"
+   ],
+   "opciones": [
+    {
+     "texto": "El primero",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "El segundo",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Los dos",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-20",
+   "importancia": "media",
+   "pregunta": "Si las capacidades de un siniestro traen fechas distintas, ¿cuál se enseña?",
+   "porQue": "De la fecha de seguimiento depende qué sale vencido",
+   "afecta": "El próximo seguimiento y el reporte al reasegurador",
+   "hoy": "Enseña el seguimiento más cercano de las capacidades abiertas y el primer reporte",
+   "columnas": [
+    "SIN-O",
+    "SIN-BZ"
+   ],
+   "opciones": [
+    {
+     "texto": "El seguimiento más cercano y el primer reporte",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "La fecha más lejana",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Una por cada capacidad",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-22",
+   "importancia": "media",
+   "pregunta": "¿Qué se hace con las filas que no traen su número de siniestro o su fecha?",
+   "porQue": "Traen datos, y hay que ligarlos con su siniestro",
+   "afecta": "Las filas de Siniestros y de la lista de requerimientos",
+   "hoy": "Las deja completas en una lista por asignar, sin inventarles número",
+   "columnas": [
+    "SIN-A",
+    "MES-A",
+    "MES-D"
+   ],
+   "opciones": [
+    {
+     "texto": "Se completan o se ligan con el equipo",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Se descartan con su motivo",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-28",
+   "importancia": "media",
+   "pregunta": "¿Cuándo queda atendido un correo que pide algo?",
+   "porQue": "Hay correos que sólo informan, y una respuesta puede salir por otro medio. De esto depende cuáles se ven pendientes",
+   "afecta": "Los correos que llegan al buzón de siniestros",
+   "hoy": "Recibe todos en la bandeja y los deja abiertos hasta que una persona los cierra",
+   "columnas": [
+    "MES-C",
+    "MES-E",
+    "MES-J"
+   ],
+   "opciones": [
+    {
+     "texto": "Cuando alguien lo marca como atendido, y los que no piden nada entran ya atendidos",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Cuando alguien lo marca, también los que no piden nada",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "En cuanto sale una respuesta desde el buzón",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-29",
+   "importancia": "media",
+   "pregunta": "¿A quién se le asigna un siniestro nuevo según su monto?",
+   "porQue": "Con la regla, el sistema puede proponer a la persona",
+   "afecta": "Los siniestros que se dan de alta",
+   "hoy": "No propone a nadie: una persona lo asigna",
+   "columnas": [
+    "SIN-BA",
+    "SIN-CB"
+   ],
+   "opciones": [
+    {
+     "texto": "A quien ya lleva la cuenta y, si es nueva, según los límites que se platicaron el 7 de diciembre",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Según el límite que se platicó en octubre",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Sin límites: decide la mesa de control en cada caso",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-30",
+   "importancia": "media",
+   "pregunta": "¿Cómo se registra en el sistema la autorización de un pago?",
+   "porQue": "Una autorización puede valer para varios siniestros, y hay que saber con cuáles va",
+   "afecta": "Los cobros que pasan por Finanzas",
+   "hoy": "Guarda la fecha en que se le pidió a Finanzas y la del pago",
+   "columnas": [
+    "COB-U",
+    "COB-V"
+   ],
+   "opciones": [
+    {
+     "texto": "En el cobro: quién autorizó, la fecha y su respaldo, y puede valer para varios cobros",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Basta con las fechas que ya se guardan",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "La registra Finanzas directamente en el sistema",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-31",
+   "importancia": "media",
+   "pregunta": "Cuando llega una lista con varios siniestros, ¿cómo se le da seguimiento?",
+   "porQue": "Son saldos de un bróker, relaciones por contrato y pagos agrupados. No pertenecen a un solo siniestro",
+   "afecta": "Los correos con una lista de varios siniestros",
+   "hoy": "Propone un siniestro por correo",
+   "columnas": [
+    "MES-A",
+    "MES-C"
+   ],
+   "opciones": [
+    {
+     "texto": "Una sola tarea del bróker o del contrato, ligada a los siniestros que menciona",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Un requerimiento por cada siniestro de la lista",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Se atiende por fuera y sólo se anota que llegó",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-35",
+   "importancia": "media",
+   "pregunta": "¿Conviene distinguir en un cobro cuándo llegó el pago de la capacidad y cuándo se le pagó al bróker?",
+   "porQue": "Son dos pasos del mismo cobro y comparten el estatus «Pagado»",
+   "afecta": "Los cobros con estatus «Pagado»",
+   "hoy": "Dice «Pagado» en los dos pasos",
+   "columnas": [
+    "COB-T",
+    "COB-V",
+    "COB-AB"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, como «Recibido, por pagar», sin cambiar lo recuperado",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No, «Pagado» basta",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-36",
+   "importancia": "media",
+   "pregunta": "¿De qué día es el tipo de cambio de un cobro?",
+   "porQue": "Con otro día cambia el importe en dólares",
+   "afecta": "Los cobros en otra moneda",
+   "hoy": "Se captura a mano y no pide la fecha",
+   "columnas": [
+    "COB-O",
+    "COB-T"
+   ],
+   "opciones": [
+    {
+     "texto": "Del día en que llega el pago",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Del día en que se le cobra a la capacidad",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "El que diga la capacidad en su pago",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Se captura a mano, sin pedir de qué día",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-37",
+   "importancia": "media",
+   "pregunta": "¿Quién es el que se escribe en «Retro» y qué diferencia tiene con «Front»?",
+   "porQue": "El nombre se puede entender de dos formas: quien cede el riesgo o quien lo recibe",
+   "afecta": "Los siniestros que traen «Retro»",
+   "hoy": "Guarda los dos por separado y llama «Retrocesionario» al primero",
+   "columnas": [
+    "SIN-K",
+    "SIN-L"
+   ],
+   "opciones": [
+    {
+     "texto": "«Retro» es quien le cede el riesgo a la capacidad, y «Front», quien presta su nombre",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "«Retro» es quien recibe el riesgo al final",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Son lo mismo, y ya sólo se usa «Front»",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-39",
+   "importancia": "media",
+   "pregunta": "¿La referencia del bróker identifica un solo siniestro, o es de toda la póliza o cuenta?",
+   "porQue": "Con ella se busca de qué siniestro es un correo que no trae el número de Dynamic. Si es de la cuenta, puede llevar a otro siniestro",
+   "afecta": "Los correos que no traen el número de Dynamic",
+   "hoy": "Enseña todos los siniestros de esa cuenta y la persona escoge",
+   "columnas": [
+    "SIN-C"
+   ],
+   "opciones": [
+    {
+     "texto": "Es de la póliza o de la cuenta: se enseñan todos sus siniestros",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Identifica un solo siniestro: se propone ése",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Depende del bróker, y abajo escribo de cuáles sí identifica uno",
+     "hoy": false,
+     "sugerida": false,
+     "pideComentario": true
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-41",
+   "importancia": "media",
+   "pregunta": "¿Un cobro pagado cuyo tipo de pago no está en la lista, o un honorario que no dice de qué ajustador o perito es, cuenta en lo pagado?",
+   "porQue": "De la respuesta depende lo pagado del siniestro",
+   "afecta": "Los cobros pagados con otro tipo de pago y los honorarios sin beneficiario",
+   "hoy": "Lo suma en lo recuperado y no en lo pagado, como el libro, y avisa al capturarlo",
+   "columnas": [
+    "COB-I",
+    "COB-J"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí: se corrige cómo está escrito para que cuente en lo recuperado y en lo pagado",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No: se deja fuera de lo pagado, como en el libro",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-42",
+   "importancia": "media",
+   "pregunta": "Cuando se cancela un gasto de ajuste o una recuperación por subrogación, ¿debe salir de lo ocurrido?",
+   "porQue": "De la respuesta depende lo ocurrido del siniestro",
+   "afecta": "Los gastos de ajuste y las recuperaciones por subrogación que se cancelen",
+   "hoy": "Lo sigue sumando en lo ocurrido, como el libro, y avisa al cancelarlo",
+   "columnas": [
+    "SIN-BQ",
+    "SIN-BS",
+    "COB-I",
+    "COB-J"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, lo cancelado no suma en ningún lado",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No, se queda como en el libro",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-45",
+   "importancia": "media",
+   "pregunta": "Cuando se confirma que un siniestro está repetido, ¿qué se hace con el que sobra?",
+   "porQue": "Si el mismo siniestro queda con dos números, sus importes se suman dos veces",
+   "afecta": "Los siniestros que queden con dos números",
+   "hoy": "Se quedan los dos. Si coinciden el asegurado, la fecha de ocurrencia y la cuenta, salen en la lista de revisión cada vez que entra el libro",
+   "columnas": [
+    "SIN-A"
+   ],
+   "opciones": [
+    {
+     "texto": "Se cierra como repetido, dice cuál es el bueno y su número no se vuelve a usar",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Se quedan los dos, como están",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-47",
+   "importancia": "media",
+   "pregunta": "¿Desde cuándo se cuentan los días para que un requerimiento quede vencido?",
+   "porQue": "Un requerimiento puede pasar por varias personas antes de contestarse",
+   "afecta": "Los requerimientos abiertos",
+   "hoy": "Cuenta desde que llegó, aunque después pase a otra persona",
+   "columnas": [
+    "MES-D",
+    "MES-G"
+   ],
+   "opciones": [
+    {
+     "texto": "Desde que llegó, y aparte se ve desde cuándo lo tiene cada quien",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Desde que lo tiene la persona actual",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-07",
+   "importancia": "baja",
+   "pregunta": "¿Se queda en el catálogo la oficina del libro que no estaba?",
+   "porQue": "Si es otra forma de escribir una que ya está, sus siniestros se cuentan aparte",
+   "afecta": "Una oficina y sus siniestros",
+   "hoy": "La agregó con el nombre que trae el libro",
+   "columnas": [
+    "SIN-H"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, es una oficina",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "No, es otra forma de escribir una de las que ya están",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "No es una oficina",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-12",
+   "importancia": "baja",
+   "pregunta": "¿Se siguen llenando Responsable, Relevante y Comentarios en la lista de requerimientos?",
+   "porQue": "Si alguien los llena, el sistema tiene que dejar cambiarlos",
+   "afecta": "Las tres columnas de las dos listas",
+   "hoy": "Los enseña y no deja cambiarlos",
+   "columnas": [
+    "MES-F",
+    "MES-H",
+    "MES-I"
+   ],
+   "opciones": [
+    {
+     "texto": "No, el responsable es quien lleva el siniestro y lo demás se captura en el siniestro",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Sí, los llena la mesa de control",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Sí, los llena quien lleva el siniestro",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-18",
+   "importancia": "baja",
+   "pregunta": "Si la misma capacidad está varias veces en un siniestro, ¿a cuál se carga un cobro?",
+   "porQue": "El cobro sólo dice el nombre de la capacidad",
+   "afecta": "Los siniestros con la misma capacidad en varias filas",
+   "hoy": "A la de su mismo ID de negocio. Si no hay, a la primera",
+   "columnas": [
+    "SIN-AB",
+    "COB-E",
+    "COB-AF"
+   ],
+   "opciones": [
+    {
+     "texto": "A la de su mismo ID de negocio y, si no hay, a la primera",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Siempre a la primera",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Se elige a mano en cada cobro",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-21",
+   "importancia": "baja",
+   "pregunta": "¿Una clave de moneda que no está en el catálogo es la misma moneda escrita de otra forma?",
+   "porQue": "Parecen la misma: LPS sería HNL, lempira; Bs, BOB, boliviano; QTZ y CTQ, GTQ, quetzal",
+   "afecta": "Los cobros con una clave que no está en el catálogo",
+   "hoy": "La guarda como viene y la marca",
+   "columnas": [
+    "COB-N",
+    "SIN-Z"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, y se corrige a su clave de tres letras",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "No, es otra moneda y se agrega al catálogo",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-24",
+   "importancia": "baja",
+   "pregunta": "¿La capa se queda como un texto con su límite?",
+   "porQue": "No es un número de orden, y con ella se agrupa la máxima exposición",
+   "afecta": "Todas las capacidades",
+   "hoy": "La guarda tal como viene",
+   "columnas": [
+    "SIN-AD"
+   ],
+   "opciones": [
+    {
+     "texto": "Sí, como texto",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "No, el número de capa y el límite van por separado",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-38",
+   "importancia": "baja",
+   "pregunta": "¿Se siguen pidiendo el tipo de reaseguro, el código postal, el municipio y el fronting del cobro?",
+   "porQue": "Si ya no se usan, el alta es más corta sin ellos",
+   "afecta": "El alta de siniestros y de cobros",
+   "hoy": "Los ofrece todos, sin obligar",
+   "columnas": [
+    "SIN-AE",
+    "SIN-AP",
+    "SIN-AQ",
+    "COB-F"
+   ],
+   "opciones": [
+    {
+     "texto": "No, se guardan los que ya hay y sólo se enseñan si traen dato",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Sí, se ofrecen siempre",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Sí, y además deben ser obligatorios",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-40",
+   "importancia": "baja",
+   "pregunta": "¿Qué cuentas llevan el último día del mes en la fecha de reporte al reasegurador?",
+   "porQue": "En las que se reportan juntas cada mes, la fecha es el fin de mes. En las demás, el día en que se manda el aviso",
+   "afecta": "La fecha de reporte de los siniestros nuevos",
+   "hoy": "Admite hasta el último día del mes en curso en todas, sin preguntar de qué cuenta es",
+   "columnas": [
+    "SIN-O"
+   ],
+   "opciones": [
+    {
+     "texto": "Sólo las que se reportan juntas cada mes, y abajo escribo cuáles",
+     "hoy": false,
+     "sugerida": true,
+     "pideComentario": true
+    },
+    {
+     "texto": "Cualquiera",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-44",
+   "importancia": "baja",
+   "pregunta": "Si ya se capturaron todos los pagos de un total que llegó sin detalle y no suman lo mismo, ¿cuál vale?",
+   "porQue": "Un total sin detalle no dice de qué cobros sale: puede faltar un pago o puede estar mal el total",
+   "afecta": "Los siniestros cuyo total llegó sin sus cobros",
+   "hoy": "Conserva el total que venía en el libro y le pone «Sin detalle» hasta que los cobros sumen lo mismo",
+   "columnas": [],
+   "opciones": [
+    {
+     "texto": "La suma de los cobros, cuando alguien confirme que ya están todos",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "El total que venía en el libro",
+     "hoy": true,
+     "sugerida": false
+    }
+   ]
+  }
+ ]
+}

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://login.microsoftonline.com https://*.environment.api.powerplatform.com; frame-src https://login.microsoftonline.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Reglas y columnas de siniestros · Dynamic</title>
-<link rel="stylesheet" href="ui/estilos.css?v=1.3.1">
+<title>Dudas, reglas y columnas de siniestros · Dynamic</title>
+<link rel="stylesheet" href="ui/estilos.css?v=1.4.0">
 <script defer src="vendor/msal-browser.min.js" integrity="sha384-jZgMryu+4u6YigBEcQY0MnBDCLVoqAGLm8S8PXoaGI2HJWA5XcxSalRmz/KFODUW" crossorigin="anonymous"></script>
-<script type="module" src="src/app.js?v=1.3.1"></script>
+<script type="module" src="src/app.js?v=1.4.0"></script>
 </head>
 <body>
 <header class="banda">
   <img src="img/logo_era_192x48.png" alt="ERA" class="logo">
-  <p class="banda-titulo">Reglas del sistema y columnas del registro de siniestros de Dynamic</p>
+  <p class="banda-titulo">Dudas, reglas y columnas del registro de siniestros de Dynamic</p>
   <div id="sesion" class="sesion" hidden>
     <span id="usuario"></span>
     <button type="button" id="btnSalir" class="btn-enlace claro">Cerrar sesión</button>
@@ -26,7 +26,7 @@
   <section class="acceso-panel">
     <img src="img/logo_era_192x48.png" alt="ERA" class="acceso-logo">
     <h1>¿Así funciona la operación? ¿Qué columnas son obligatorias?</h1>
-    <p>Primero, las reglas de negocio que propone el sistema de operación: estatus, cambios de estatus, alta, cobranza, requerimientos y plazos. Después, las columnas del BDX de siniestros, de la cobranza y de la lista de requerimientos. Cada punto trae una sugerencia; tú decides.</p>
+    <p>Primero, las dudas que cambian cómo calcula y qué enseña el sistema de operación. Después, y aparte, sus reglas de negocio y las columnas del BDX de siniestros, de la cobranza y de la lista de requerimientos. Cada punto trae una sugerencia; tú decides.</p>
     <div class="cinta" aria-hidden="true"><span class="cinta-celda t-c">A</span><span class="cinta-celda t-o">B</span><span class="cinta-celda t-s">C</span><span class="cinta-celda t-s">D</span><span class="cinta-celda t-o">E</span><span class="cinta-celda t-s">F</span><span class="cinta-celda t-s">G</span><span class="cinta-celda t-o">H</span><span class="cinta-celda t-o">I</span><span class="cinta-celda t-o">J</span><span class="cinta-celda t-p">K</span><span class="cinta-celda t-s">L</span><span class="cinta-celda t-o">M</span><span class="cinta-celda t-o">N</span><span class="cinta-celda t-o">O</span><span class="cinta-celda t-s">P</span><span class="cinta-celda t-p">Q</span><span class="cinta-celda t-p">R</span><span class="cinta-celda t-p">S</span><span class="cinta-celda t-p">T</span><span class="cinta-celda t-p">U</span><span class="cinta-celda t-p">V</span><span class="cinta-celda t-o">W</span><span class="cinta-celda t-o">X</span><span class="cinta-celda t-o">Y</span><span class="cinta-celda t-o">Z</span><span class="cinta-celda t-o">AA</span><span class="cinta-celda t-o">AB</span><span class="cinta-celda t-p">AC</span><span class="cinta-celda t-o">AD</span><span class="cinta-celda t-s">AE</span><span class="cinta-celda t-o">AF</span><span class="cinta-celda t-o">AG</span><span class="cinta-celda t-s">AH</span></div>
   </section>
   <section class="acceso-caja">
@@ -41,17 +41,26 @@
   <div id="aviso-demo" class="aviso" hidden>Vista de prueba: las respuestas no se envían.</div>
 
   <section class="portada">
-    <div class="portada-texto">
-      <h1>Hola<span id="nombreCorto"></span>. Valida las reglas del sistema y las columnas</h1>
-      <p>Empieza por «Reglas del sistema»: las 99 reglas de negocio que usa el sistema de operación, desde qué significa cada estatus y quién tiene la tarea hasta cómo se lee el BDX, la cobranza, los requerimientos y los plazos. Después siguen las columnas del BDX y de la lista de requerimientos, con la sugerencia que salió del recorrido del alta, de la sesión con el equipo y del uso actual de la lista.</p>
-      <p>Confirma o cambia cada sugerencia. Si marcas «Ajustar», escribe cómo es en realidad. Al final, envía tus respuestas.</p>
-      <p class="nota">Tu avance se guarda en este navegador: puedes cerrar y regresar.</p>
-    </div>
+    <h1>Hola<span id="nombreCorto"></span>. Empieza por las dudas</h1>
+    <p>Cada una dice qué hace hoy el sistema mientras no contestes y trae nuestra sugerencia. Acéptala, elige otra respuesta o dinos a quién preguntarle. Una sugerencia sin aceptar no cuenta como respuesta.</p>
+    <p>Con las que cambian cifras o conteos basta para empezar. Las demás pueden esperar.</p>
+    <p>Puedes enviar lo que lleves y seguir otro día: tu avance se guarda en este navegador.</p>
+    <nav class="partes" aria-label="Partes del formulario">
+      <a href="#dudas" data-ir="dudas"><strong>Dudas por resolver</strong> <span id="avanceDudas"></span></a>
+      <a href="#columnas" data-ir="columnas"><strong>Reglas y columnas</strong> <span><span id="cuentaRevisadas">0</span> de <span id="cuentaTotal">0</span></span></a>
+    </nav>
+  </section>
+
+  <section class="parte" id="dudas" tabindex="-1" aria-labelledby="tituloDudas">
+    <h2 id="tituloDudas">Dudas por resolver</h2>
+    <div id="listaDudas"></div>
+  </section>
+
+  <section class="parte parte-columnas" id="columnas" tabindex="-1" aria-labelledby="tituloColumnas">
+    <h2 id="tituloColumnas">Reglas y columnas</h2>
+    <p>Esto va después de las dudas. Confirma o cambia cada sugerencia, o acepta las de un grupo o una hoja completa. Si marcas «Ajustar», escribe cómo es en realidad.</p>
     <div class="mapa" aria-label="Mapa de las reglas y las columnas">
-      <div class="mapa-cabeza">
-        <p><strong id="cuentaRevisadas">0</strong> de <span id="cuentaTotal">0</span> revisadas</p>
-        <div class="barra" role="progressbar" id="barra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barraRelleno"></span></div>
-      </div>
+      <div class="barra" role="progressbar" id="barra" aria-label="Reglas y columnas revisadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barraRelleno"></span></div>
       <div id="mapaHojas"></div>
       <ul id="leyenda" class="leyenda"></ul>
     </div>
@@ -74,9 +83,9 @@
 </div>
 
 <footer id="pie" class="pie" hidden>
-  <div class="pie-avance"><span id="pieTexto"></span></div>
+  <div class="pie-avance"><span id="pieTexto"></span><span id="pieSinEnviar" class="pie-sin-enviar"></span></div>
   <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
-  <button type="button" id="btnEnviar" class="btn-principal">Enviar respuestas</button>
+  <button type="button" id="btnEnviar" class="btn-principal">Enviar lo que llevo</button>
 </footer>
 </body>
 </html>

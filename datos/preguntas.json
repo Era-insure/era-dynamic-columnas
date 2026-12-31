@@ -475,6 +475,35 @@
    ]
   },
   {
+   "clave": "DUDA-48",
+   "importancia": "alta",
+   "pregunta": "¿Se puede registrar un cobro en un siniestro cerrado, o primero se reabre?",
+   "porQue": "Un cobro nuevo cambia lo ocurrido del siniestro",
+   "afecta": "Los siniestros cerrados que reciben un cobro",
+   "hoy": "Lo registra, lo suma en lo ocurrido y el siniestro sigue cerrado",
+   "columnas": [
+    "SIN-BV",
+    "COB-B"
+   ],
+   "opciones": [
+    {
+     "texto": "Primero se reabre, salvo las recuperaciones que llegan después del cierre",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Se registra y el siniestro sigue cerrado",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "Siempre se reabre primero, también para una recuperación",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
    "clave": "DUDA-06",
    "importancia": "media",
    "pregunta": "¿Qué fecha se toma cuando el libro no dice desde cuándo está en su estatus ni cuándo se cerró?",
@@ -1012,7 +1041,7 @@
    "pregunta": "Cuando se confirma que un siniestro está repetido, ¿qué se hace con el que sobra?",
    "porQue": "Si el mismo siniestro queda con dos números, sus importes se suman dos veces",
    "afecta": "Los siniestros que queden con dos números",
-   "hoy": "Se quedan los dos. Si coinciden el asegurado, la fecha de ocurrencia y la cuenta, salen en la lista de revisión cada vez que entra el libro",
+   "hoy": "Se quedan los dos. Si tienen el mismo asegurado, y la fecha de ocurrencia y la cuenta coinciden, falta una de ellas o la fecha difiere un día, salen en la lista de revisión cada vez que entra el libro, con lo que coincide y lo que falta",
    "columnas": [
     "SIN-A"
    ],
@@ -1048,6 +1077,66 @@
     },
     {
      "texto": "Desde que lo tiene la persona actual",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-49",
+   "importancia": "media",
+   "pregunta": "¿El dictamen de un siniestro es un documento aparte, o basta con el comentario y la reserva?",
+   "porQue": "De la respuesta depende si el sistema lleva un lugar aparte para el dictamen",
+   "afecta": "Los siniestros que se dictaminan",
+   "hoy": "Se escribe como un comentario, y la reserva se captura aparte",
+   "columnas": [
+    "SIN-AT",
+    "SIN-BX"
+   ],
+   "opciones": [
+    {
+     "texto": "Basta con el comentario y la reserva",
+     "hoy": true,
+     "sugerida": true
+    },
+    {
+     "texto": "Es un documento aparte en todos los siniestros",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "Es un documento aparte sólo en algunos, y abajo escribo en cuáles",
+     "hoy": false,
+     "sugerida": false,
+     "pideComentario": true
+    }
+   ]
+  },
+  {
+   "clave": "DUDA-50",
+   "importancia": "media",
+   "pregunta": "Hoy, en el equipo, ¿quién da de alta un siniestro, quién fija la reserva y quién registra los cobros?",
+   "porQue": "Para que el sistema siga la forma en que ya trabaja el equipo. Los permisos se deciden aparte",
+   "afecta": "El alta, la reserva y los cobros",
+   "hoy": "Sólo el administrador puede hacer las tres cosas",
+   "columnas": [
+    "SIN-A",
+    "SIN-AT",
+    "COB-B"
+   ],
+   "opciones": [
+    {
+     "texto": "La mesa de control, el alta y la corrección de datos. Quien dictamina y el líder, todo",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "Quien dictamina hace las tres cosas",
+     "hoy": false,
+     "sugerida": false
+    },
+    {
+     "texto": "La mesa de control hace las tres cosas",
      "hoy": false,
      "sugerida": false
     }

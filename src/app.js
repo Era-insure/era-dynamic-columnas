@@ -2,9 +2,9 @@
 // (hoja VAL, con sus propias opciones) y las columnas. Guarda el avance en este navegador y envía lo que se lleve al flujo
 // DYN_ColumnasGuardar con el token de Microsoft Entra ID de la persona.
 // Vista de prueba sin inicio de sesión: agregar ?demo=1 a la dirección (no envía nada).
-import config from "../config/config.js?v=1.4.0";
-import { crearAutenticacion } from "./auth.js?v=1.4.0";
-import { crearDudas } from "./dudas.js?v=1.4.0";
+import config from "../config/config.js?v=1.4.1";
+import { crearAutenticacion } from "./auth.js?v=1.4.1";
+import { crearDudas } from "./dudas.js?v=1.4.1";
 
 const $ = id => document.getElementById(id);
 const DEMO = new URLSearchParams(location.search).has("demo");

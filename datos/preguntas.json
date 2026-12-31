@@ -1143,6 +1143,35 @@
    ]
   },
   {
+   "clave": "DUDA-51",
+   "importancia": "media",
+   "pregunta": "Cuando el binder y el slip dicen algo distinto, ¿cuál manda?",
+   "porQue": "De la respuesta depende con cuál de los dos se revisa un siniestro",
+   "afecta": "Los siniestros que tienen binder",
+   "hoy": "Se capturan los datos del slip y se guarda la clave del binder",
+   "columnas": [
+    "SIN-Z",
+    "SIN-AF"
+   ],
+   "opciones": [
+    {
+     "texto": "El slip en las condiciones y en el pago, y el binder en lo que la capacidad autorizó",
+     "hoy": false,
+     "sugerida": true
+    },
+    {
+     "texto": "El slip en todo",
+     "hoy": true,
+     "sugerida": false
+    },
+    {
+     "texto": "El binder en todo",
+     "hoy": false,
+     "sugerida": false
+    }
+   ]
+  },
+  {
    "clave": "DUDA-07",
    "importancia": "baja",
    "pregunta": "¿Se queda en el catálogo la oficina del libro que no estaba?",
